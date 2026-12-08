@@ -236,6 +236,12 @@ Not built yet: `jig watch`, cloud sessions and Remote Control beyond the printed
 - 2026-12-08, old records: "(a round an older jig recorded `not-independent` still is not)"
 - 2026-12-08, legacy framing: "A chart with no `issue:` is a legacy chart: it validates and graduates as it always did and its tickets read as tasks with no parent."
 - 2026-12-08, legacy framing: "A ticket of a legacy chart or of no chart has none, and reads as it always did;"
+- 2026-12-08, time-bound "Today's": "Today's one mirror projects every ticket and chart onto a GitHub"
+- 2026-12-08, time-bound "today": "Claude Code today; Codex, Gemini CLI, Cursor, GitHub Copilot and OpenCode by the same floor."
+- 2026-12-08, claim the code no longer backs (review eval removed): "Every decision is recorded and becomes eval gold."
+- 2026-12-08, history word: "The others' writer branches and the legacy main are merged read-only"
+- 2026-12-08, wording: "the fleet frontier lists the queued slice"
+
 ### ARCHITECTURE.md
 - 2026-12-08, retired design, history table: "Before the digester, `jig run` (and `jig solve`, which chained run, gate and publish) was the second and third stage."
 - 2026-12-08, retired design, the Dispatched (retired) column and path section (kept: Attached column as a plain table): "**The path it replaced.** Before the digester, `jig run` (and `jig solve`, which chained run, gate and publish) was the second and third stage. The two paths side by side:
@@ -270,6 +276,40 @@ Every branch is now built outside jig, so there is no separate entry for one: `j
 - 2026-12-08, older jig naming, rewritten generally: "so an older jig refuses a ticket that has `slug:` (`TICKET_RECORD_INVALID`, help: upgrade jig)."
 - 2026-12-08, earlier jig leases, rewritten: "the pool of leases an earlier jig kept under the jig home is left alone, and its build leases, which can hold work nobody pushed, still refuse a store migration that would rename their tickets (`migrate.CheckNoLeases`)."
 - 2026-12-08, old publish: "an extra entry of the ticket that an older publish appended is dropped"
+- 2026-12-08, time-bound: "(Claude Code today; Codex, Gemini CLI, Cursor, GitHub Copilot and OpenCode by the same floor)"
+- 2026-12-08, backstory of a removed stage: "The stages after the digester:"
+- 2026-12-08, false claim + time-bound: "the verifier is a separate process started by git or by a hook, and the store on disk and the machine ledger are the entire interface between them and the session. That's [ADR 0004](docs/adr/0004-disk-only-pipeline-seam.md) made literal, and deliberate: any of them is splittable into its own binary later with a `git mv`, no refactor required."
+- 2026-12-08, history framing: "with none, every word is read as it was before refs."
+- 2026-12-08, time-bound: "(the mirror still writes one for a chart with no issue)"
+- 2026-12-08, wording ("fleet frontier" read as the removed package): "carries the same rule to the fleet frontier, which offers its queued slices"
+- 2026-12-08, history framing: "a legacy chart has none of these keys."
+- 2026-12-08, stale ledger claim: "`verify-spawned`, which nothing reads."
+- 2026-12-08, history: " (they once floored a builder's model to the dearest rung)"
+- 2026-12-08, history/time-bound: "Nothing in the binary reads the declared invariants today. They floored a dispatch's model rung to the dearest model while jig chose models ([ADR 0019](docs/adr/0019-builders-open-on-sonnet-and-climb-on-failure.md)); with the staircase gone from the binary ([ADR 0032](docs/adr/0032-jig-attaches-to-the-harness.md)) the list is still validated and `Manifest.MatchesInvariant` still answers, so existing manifests keep loading and a later check can use it."
+- 2026-12-08, history: "The first layout kept the link at `65` and the record beside it as `65.yaml`; a record there is read as a fallback where its folder has none, and the next sync moves it into the folder (`Store.MoveFlatTrackerRecords`) and replaces the old link, with no schema bump because both layouts read the tree." and "a record still in `<ticket>/tracker/github.yaml` or `charts/<name>/github.yaml`, where the mirror first kept them,"
+- 2026-12-08, history: "Every approval recorded before illustrations existed keeps its hash and stays current."
+- 2026-12-08, history framing: "so a jig that predates `closed:` refuses"
+- 2026-12-08, history: "which is what every store was and is untouched"
+- 2026-12-08, time-bound: "A v2 store is a first-class citizen until its owner migrates it; the test fixture is pinned to write v2 on purpose"
+- 2026-12-08, history of removed keys' reads: "A schema-2 `project.yaml` refuses the two keys `jig store migrate` rewrites away: `ticket_format` (keys:' predecessor) and `tracker:` (`trackers:`'s predecessor, including its one old legal value, `tracker: local`) - both the reads that once made sense of them are gone, so a schema-1 store still carrying either loads untouched by `project.Load`"
+- 2026-12-08, time-bound "still": "are still accepted and validated (...), so an existing configuration keeps loading"
+- 2026-12-08, "today", bridge history: "is the one GitHub client today, a thin GraphQL wrapper (`internal/mirror/github/client.go`) over the mutations and queries the bridge proved,"
+- 2026-12-08, bridge/cutover episode: "match the bridge's own output byte for byte, so the cutover changes nothing already on the board."
+- 2026-12-08, bridge history: "in the bridge's own shape" (record paragraph and module table)
+- 2026-12-08, cutover episode: "- the cutover's own critical path -"
+- 2026-12-08, "is not built" (time-bound): "(moving issues to a new repo is not built)"
+- 2026-12-08, build-doc reference with no reader value: "- the second of the two places brief.md names."
+- 2026-12-08, history of record location: "(moved there from the old per-ticket places)"
+- 2026-12-08, removed-package history: "no model summarizes it, so the summarizer dispatch, its scratch directory and its restore of the lease went with the dispatch path."
+- 2026-12-08, history framing "no longer": "A draft of a kind jig no longer takes, such as a skip,"
+- 2026-12-08, history of harness: "Claude Code 2.1.277 removed TaskOutput"; "(Task in older versions)"
+- 2026-12-08, time-bound "still": "jig's long-lived repos still get upkeep:"
+- 2026-12-08, one-time measurement: "(a Windows runner pays ten to thirty times a Linux one for each)"
+- 2026-12-08, history word "legacy": "merges every other writer branch and the legacy main"
+- 2026-12-08, time-bound "later": "the seam a later suite precondition fills."
+- 2026-12-08, removed-package reference: "recorded as the frontier recorded a builder's green run"
+- 2026-12-08, module table, entry points the code no longer has: "`Main`" (cmd/jig), "`KeptFor`" (gitx), "`Pending`" (journal), "`FindPullRequests`" (mirror), "`Run`" (observe); stale constant: "within one minute" (`liveWindow`)
+
 ### docs/diagrams.md
 - 2026-12-08, build status: "Each diagram was drawn from the code at `cc02c78` and checked again at `2691036`."
 ### .github/CONTRIBUTING.md

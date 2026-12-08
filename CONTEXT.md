@@ -59,7 +59,7 @@ _Avoid_: branch name (a recorded `branch:` can be any name)
 
 **Mirror**:
 A tracker's copy of the store, written by jig at every checkpoint (its records
-committed and pushed with it). A tracker item is read as intake input, at intake and at the bind of a Bound issue, and nowhere else; the mirror itself is one-way. Today's one mirror projects every ticket and chart onto a GitHub
+committed and pushed with it). A tracker item is read as intake input, at intake and at the bind of a Bound issue, and nowhere else; the mirror itself is one-way. The one mirror projects every ticket and chart onto a GitHub
 issue and a GitHub Project board, from inside the command that made the
 checkpoint, best-effort: a GitHub failure warns rather than failing the
 command. An edit made on the tracker side of a jig-owned field is drift,
@@ -168,7 +168,7 @@ A read-only session rooted in a repo, drafting brief sections for the parent int
 _Avoid_: research agent, explorer
 
 **Harness**:
-The program a person builds in - Claude Code today; Codex, Gemini CLI, Cursor, GitHub Copilot and OpenCode by the same floor. jig attaches to it through hooks, skills, MCP and the CLI, and never starts it, picks its model or grants its tools.
+The program a person builds in - Claude Code, and Codex, Gemini CLI, Cursor, GitHub Copilot and OpenCode by the same floor. jig attaches to it through hooks, skills, MCP and the CLI, and never starts it, picks its model or grants its tools.
 _Avoid_: agent runtime, backend
 
 **Session**:
@@ -232,7 +232,7 @@ The writer that drives a ticket: its latest `driver` line in the claims log that
 _Avoid_: owner, assignee
 
 **Writer branch**:
-In writers mode, the branch `writers/<name>` a store clone works on and pushes alone. The others' writer branches and the legacy main are merged read-only with a union driver for NDJSON files, a rewritten one is refused and reported, never repaired, and no writer pushes main.
+In writers mode, the branch `writers/<name>` a store clone works on and pushes alone. The others' writer branches and `main` are merged read-only with a union driver for NDJSON files, a rewritten one is refused and reported, never repaired, and no writer pushes main.
 _Avoid_: feature branch, fork
 
 **Claims branch**:
@@ -320,7 +320,7 @@ In a project of several repos, how a gate round names a file: `<repo>/<path>`, t
 _Avoid_: bare path (in a project of several repos)
 
 **Triage**:
-The human seam for a gate round's `ask` findings, and for a note a person takes up: `jig triage <ticket> <finding> keep|dismiss` records a decision, as `person` at a terminal and `agent` otherwise, and the next `jig gate` queues a keep's fix slice before it opens a round (and opens none that time), while a dismiss is applied by the round that closes next. A decision is *pending* from its `triage` line until a gate queues the keep or a round closes, and *spent* after; `jig status` and `jig review context` show a pending decision on its ask beforehand, and the ask stays open until the round applies it. A kept note is applied the way a kept ask is, as a fix slice of the next round queued by `jig gate`, counted in the fix budget; a dismissed one reads dismissed by a person or an agent, whichever journaled the decision, and no default or `--yes` decides a note. An ask nobody decided stays undecided - it is never defaulted - unless the round was opened with `--yes`, which keeps every fix and every ask with a full build target (a workspace and an oracle). A keep on a finding the closing round no longer reports, at a head other than the one the last earlier round holding it reviewed, and whose file the round's reviewer read, reads fixed and queues no fix slice (the work was built in between); at the same head, or when the round reports it again, the keep applies. A round lists the keeps it spent as fixed (`kept_fixed`), with who kept each. Every decision is recorded and becomes eval gold.
+The human seam for a gate round's `ask` findings, and for a note a person takes up: `jig triage <ticket> <finding> keep|dismiss` records a decision, as `person` at a terminal and `agent` otherwise, and the next `jig gate` queues a keep's fix slice before it opens a round (and opens none that time), while a dismiss is applied by the round that closes next. A decision is *pending* from its `triage` line until a gate queues the keep or a round closes, and *spent* after; `jig status` and `jig review context` show a pending decision on its ask beforehand, and the ask stays open until the round applies it. A kept note is applied the way a kept ask is, as a fix slice of the next round queued by `jig gate`, counted in the fix budget; a dismissed one reads dismissed by a person or an agent, whichever journaled the decision, and no default or `--yes` decides a note. An ask nobody decided stays undecided - it is never defaulted - unless the round was opened with `--yes`, which keeps every fix and every ask with a full build target (a workspace and an oracle). A keep on a finding the closing round no longer reports, at a head other than the one the last earlier round holding it reviewed, and whose file the round's reviewer read, reads fixed and queues no fix slice (the work was built in between); at the same head, or when the round reports it again, the keep applies. A round lists the keeps it spent as fixed (`kept_fixed`), with who kept each. Every decision is recorded.
 _Avoid_: review comment triage, auto-dismiss
 
 **Finding outcome**:
@@ -364,7 +364,7 @@ The standing of a published stacked ticket whose stack plan asks for a restack o
 _Avoid_: stale, out of date
 
 **Built again**:
-The standing of a published ticket that has work its publish does not carry: it is open and has not landed, and a slice is not green, or a claim, a verified line at a commit other than the published head, or a fix slice came after its last publish-done. It is read as a ticket that has not published, so it is at the build, then the review, then the publish, and at the land once that publish is done; `jig next <T>` says Build, and the fleet frontier lists the queued slice. A landed or closed ticket is not built again, nor is one whose pull request the host reports merged: work after a merge is a new need. `jig land` of such a ticket names its merge with a note that it lands the pull request without that work, and never refuses. Apart from a **Closed** ticket taken back with `jig reopen`, which this is not ([ADR 0038](docs/adr/0038-a-published-stacked-ticket-can-be-behind.md)).
+The standing of a published ticket that has work its publish does not carry: it is open and has not landed, and a slice is not green, or a claim, a verified line at a commit other than the published head, or a fix slice came after its last publish-done. It is read as a ticket that has not published, so it is at the build, then the review, then the publish, and at the land once that publish is done; `jig next <T>` says Build, and the frontier lists the queued slice. A landed or closed ticket is not built again, nor is one whose pull request the host reports merged: work after a merge is a new need. `jig land` of such a ticket names its merge with a note that it lands the pull request without that work, and never refuses. Apart from a **Closed** ticket taken back with `jig reopen`, which this is not ([ADR 0038](docs/adr/0038-a-published-stacked-ticket-can-be-behind.md)).
 _Avoid_: reopened
 
 **Land**:
