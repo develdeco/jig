@@ -101,9 +101,7 @@ its repo gone) is simply opened again, rather than failing the sync.
   convention.
 - This supersedes the bridge program as a project's GitHub mirror: the
   bridge's own `tracker/github.yaml` is deleted once `trackers:` names
-  the same repo and project, and the first real sync afterward reports
-  zero changes and no drift when the two agree, which is how the operator
-  confirms the handoff.
+  the same repo and project.
 
 Details the design leaves to the code:
 

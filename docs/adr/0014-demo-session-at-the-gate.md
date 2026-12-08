@@ -368,7 +368,7 @@ body, images included, would carry dead relative
 links beside `gh`'s own appended URLs, never "a reviewer sees them in the
 body" this ADR opens with.
 
-`renderDemoSection` now renders each verified file in the one form `gh`
+`renderDemoSection` renders each verified file in the one form `gh`
 actually rewrites for its kind: an image (`demoKind`'s own extension list)
 as markdown image syntax, `![caption](./<name>)`, which `gh` rewrites to the
 uploaded URL in place; a video keeps the bare bullet, `./<name>: caption`,
@@ -389,7 +389,7 @@ appended no URL for at all - a failed attach, or an image `gh` itself did
 not recognize despite rewriting it for every other file - is left as it
 was and named in publish's own warning, the one case left for the operator.
 
-This fixture's own `gh` stub (`testdata/fixture/ghstub`) pins both halves of
+The test fixture's `gh` stub (`testdata/fixture/ghstub`) pins both halves of
 the rule it would otherwise be impossible to test against: it rewrites a
 markdown image reference to a file it was asked to `--attach`, in the body
 named by `--body-file`, and appends a `[<name>](<url>)` line for any

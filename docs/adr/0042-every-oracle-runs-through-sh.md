@@ -26,7 +26,7 @@ Who writes and runs oracles decides which reading is the right one. Intake write
 ## Consequences
 
 - An oracle written with sh quoting verifies the same on Windows as on Linux and macOS (`e2e`'s `TestVerifyRunsAnOracleWrittenForSh`, which CI's Windows leg runs). A repo that wrote cmd syntax into its `.claude/jig.yaml` for Windows (`if exist`, `%VAR%`, `del`) must write sh instead.
-- jig on Windows now needs Git for Windows (or another sh) for oracles and env classes, beside the git it already needs.
+- jig on Windows needs Git for Windows (or another sh) for oracles and env classes, beside the git it already needs.
 - Git's sh on Windows is bash, not in POSIX mode, where Ubuntu's sh is dash: a bash-only construct can pass on Windows and fail on Linux. An oracle written for sh reads the same on both.
 - The shell a headless builder session uses (`internal/session`) is the harness's, and unchanged.
 - `CONTEXT.md`'s Oracle and Env class entries, `ARCHITECTURE.md`'s `internal/envrun/` row, `.github/CONTRIBUTING.md` and the intake skill say so.

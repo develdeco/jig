@@ -84,7 +84,7 @@ are split into multiple slices, each with its own subset. Findings in the same
 file always share a slice: if a single file has more findings than the cap, it
 gets a slice of its own.
 
-A group that fits in one slice keeps today's id, `fix-<round>-<workspace>-<oracle>`.
+A group that fits in one slice keeps the plain id, `fix-<round>-<workspace>-<oracle>`.
 A group that is split numbers its slices `fix-<round>-<workspace>-<oracle>-1`,
 `fix-<round>-<workspace>-<oracle>-2`, etc. The existing disambiguation still
 applies.
@@ -103,7 +103,7 @@ refused when `project.yaml` loads.
 
 All three keys are optional and default as described above. An absent gate block
 is equivalent to all three defaults. An absent block stays absent through a
-round-trip (project.yaml unchanged by jig), the same way `routes:` does today.
+round-trip (project.yaml unchanged by jig), the same way `routes:` does.
 
 ```yaml
 gate:
@@ -141,7 +141,7 @@ collision disambiguation runs.
 The fix budget (slice "fix-budget") is checked in `Gate`, before `ApplyRound`
 runs: `verifydeliver.UsedFixBudget` counts how many of the ticket's earlier
 gate rounds (1..round-1) appended at least one fix slice, by reading each
-round's own `report.yaml`, which now carries that round's fix slice ids
+round's own `report.yaml`, which carries that round's fix slice ids
 (`fix_slices`) for both sources - a reviewer round's own routing and a
 scripted round's scenario slices alike, so either counts toward a later,
 reviewer-driven round's budget. `ApplyRound` takes the comparison's result as
@@ -156,7 +156,7 @@ per-ask prompt as any other ask; `jig gate`'s own report names the round's
 own `fix_budget` (used of limit, and how many findings it parked) only when
 it actually parked something.
 
-`findings.yaml` now carries an additive `routed_why` field recorded whenever
+`findings.yaml` carries an additive `routed_why` field recorded whenever
 jig forces a finding's status to `asked`:
 - `budget`: parked because the budget was reached
 - `recurrence`: forced by the recurrence bound (second recurrence)

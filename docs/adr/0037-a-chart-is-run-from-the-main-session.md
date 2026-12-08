@@ -2,7 +2,7 @@
 
 [ADR 0033](0033-phases-are-asked-for-by-prompt.md) made a ticket's phases something the person asks for by prompt, and [ADR 0035](0035-start-to-finish-and-recommendations-are-separate.md) kept the person's moments theirs in a run. Both are about one ticket. Work that spans tickets was a chart, and the chart had no run: intake could write one and `jig graduate` could mint its tickets, and from there a person asked for each ticket by hand.
 
-Walking a harness session beside `jig tui` through the whole flow showed four gaps. Intake minted a ticket before it knew whether the work was one ticket, so a chart verdict left an empty ticket behind that `jig next` listed as `new`. A prompt like "Take it from brief to PR" that turned out to be a chart of four tickets had no rule: the session could stop silently or quietly start four tickets the prompt never named. Nothing told a session where a chart stood, so the tickets behind a `merged` dependency could not be told from the ones ready now. And the hooks saw a session and its subagents as one: a build subagent's `--unattended` claim held the main session at its Stop, a subagent's stop was never seen at all, and a note told once to "the session" reached whichever agent ran the next tool call, so the main session that relayed an answer was told its own relay.
+Four gaps stood in the way. Intake minted a ticket before it knew whether the work was one ticket, so a chart verdict left an empty ticket behind that `jig next` listed as `new`. A prompt like "Take it from brief to PR" that turned out to be a chart of four tickets had no rule: the session could stop silently or quietly start four tickets the prompt never named. Nothing told a session where a chart stood, so the tickets behind a `merged` dependency could not be told from the ones ready now. And the hooks saw a session and its subagents as one: a build subagent's `--unattended` claim held the main session at its Stop, a subagent's stop was never seen at all, and a note told once to "the session" reached whichever agent ran the next tool call, so the main session that relayed an answer was told its own relay.
 
 ## Decision
 
@@ -94,7 +94,7 @@ Rejected alternatives:
 - **The agent on the claim line.** `jig claim` cannot know which agent runs it, and the hook that hears the call is what writes the agent, on the ledger's line.
 - **The harness and model of the holder.** A subagent runs on a model of its own, and the session's would mislead.
 - **A verb for the detail.** The ticket screens already read what the panel shows, so a verb would add a read for nothing.
-- **The ticket's worktree on the panel.** That is advice `jig next` does not give on this branch, and the panel reads nothing new.
+- **The ticket's worktree on the panel.** The ticket screens do not read it, and the panel reads nothing new.
 
 Consequences:
 

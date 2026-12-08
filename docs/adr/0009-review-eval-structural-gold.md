@@ -10,9 +10,9 @@ decide a finding's fate on a real ticket, and reads a round's starting
 history from the store's own `gate/round-N/findings.yaml`, folded the same
 way Gate folds it: `findings.go` exports that fold as one type and one
 function, `Fold` and `FoldBefore`, wrapping - not replacing - the four
-unexported helpers `gate.go` used to wire together inline
+unexported helpers that fold a ticket's rounds
 (`cumulativeFindings`, `openAndNotedFindingsList`, `dismissedFindingsList`,
-`toDismissedFindingList`). `Gate` itself now calls `FoldBefore`, so a
+`toDismissedFindingList`). `Gate` itself calls `FoldBefore`, so a
 corpus run and a real gate round can never disagree. The eval stops short
 of routing: a round's fate is exactly `ApplyRound`'s own status assignment,
 what a fresh finding carries before any human, or `--yes`, decides it,
@@ -227,9 +227,8 @@ The eval repo's per-round git identity and commit date are fixed, so two
 runs of the same corpus produce comparable shas. The default model is
 derived, not hardcoded: the rung after the cheapest, the pick `Gate`
 itself makes once an unattended ticket's builders have used the cheapest
-rung - the earlier default returned the cheapest rung itself, only what
-`Gate` picks before any builder has dispatched, the wrong default once a
-ticket has slices.
+rung. The cheapest rung itself, what `Gate` picked before any builder had
+dispatched, was the wrong default once a ticket had slices.
 
 Not covered, each recorded with its reason:
 

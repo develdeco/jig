@@ -110,6 +110,10 @@ records and advises, and the session does the work.
     issues.
 20. ADR 0063: whether jig's own repo declares a `suite` oracle (the owner's
     call).
+21. ADRs 0009 and 0013 describe `internal/revieweval` and `internal/pool`,
+    which are no longer in the tree, and ADR 0032 still marks both "keep":
+    give each a status line or revision that says what holds now. ADR 0009's
+    derived default model no longer holds either (ADR 0032 names it outright).
 
 ## Decision backstory
 
@@ -175,6 +179,23 @@ ADR keeps its decision, evidence and revisions.
   oracles; every one failed `jig verify` on Windows (cmd reads `|` as a pipe)
   and was verified only because the session put an sh-forwarding stand-in for
   cmd.exe first on PATH.
+- ADR 0007: its three founding ideas (incremental rounds, mechanical bundling,
+  human judgment at one seam) came from earlier review work.
+- ADR 0030: the handoff from the bridge program was to be confirmed by the
+  first real sync afterward reporting zero changes and no drift when the two
+  agree.
+- ADR 0035: the README demo once ran a single prompt that asked both for a
+  start-to-finish run and to go with the session's recommendations; it was
+  re-recorded without recommendations so the person is seen answering.
+- ADR 0036: the motivating miss came from two demo-shop pull requests with the
+  same `cart.Total` fix, where round-1 and round-2 reviewers missed the
+  quantity-factor gap; a third round with seven mutants ran in 2m05s, the
+  cheapest of five rounds (the others took 1m38s to 2m55s).
+- ADR 0037: walking a harness session beside `jig tui` surfaced its four gaps;
+  ADR 0038's three further gaps showed up while finishing the stacked-child
+  work it describes.
+- ADR 0044: whether hooks can tell a nested subagent apart was settled by the
+  live end-to-end test `TestHooksLiveNested` before the decision.
 - ADR 0044 and 0045: the review of #213 found two first-version bugs (only the
   latest claimer held a claim; a stacked pair was relisted after a clean parent
   round). 0044's nested-builder test passed on Claude Code 2.1.232. On
@@ -281,20 +302,29 @@ Every branch is now built outside jig, so there is no separate entry for one: `j
 - 2026-12-08, pending plan ('for now'): "Proving a fix red-then-green** with an oracle written specifically for the finding. For now, the next round's review of that file stands in as the proof."
 - 2026-12-08, deferred framing: "deferred until a real diff actually needs them."
 - 2026-12-08, follow-up framing: "so it gets its own follow-up rather than riding along with this one."
+- 2026-12-08, origin backstory: "carried in from earlier review work"
+- 2026-12-08, ticket-referential "this rework": "This rework replaces every one of them"
+- 2026-12-08, time-bound "until": "Not part of the original design: the next round's review of that file stood in as the proof, until the amendment above."
 
 ### docs/adr/0008-headless-permission-model.md
 - 2026-12-08, status remark (today): "or documents the gap, as `herdr` does today."
 - 2026-12-08, pending plan (future change): "is the fix for the rest, a separate future change, not a bigger denylist."
+- 2026-12-08, time-bound "now" (3 spots): "`CLAUDE.md` is now read from", "is now denied outright instead of let through by the previous fail-open default", "the session bound now says"
 
 ### docs/adr/0009-review-eval-structural-gold.md
 - 2026-12-08, build story (ported corpus): "The five cases ported from the earlier corpus kept their code, but `clean`, `loopvar-trap` and `tenant-leak` lost sentences that gave the reviewer the verdict: a brief saying the diff is correct, a brief explaining the rule the trap tests, and a comment arguing the trap is safe. A case must not tell the reviewer what it is testing, so this is a deliberate content change, not only a translation to the new gold shape."
 - 2026-12-08, pending plan (left for later): "and free-running drift is left for later."
 - 2026-12-08, deferred/own-change framing: "Deferred, each recorded so later work does not have to re-derive why:  - **Capturing cases from real tickets into a corpus.** Today's cases are   hand-built; growing the corpus from what a real reviewer actually missed   or invented on a real ticket is its own change, and probably belongs   outside this repo rather than in it."
 - 2026-12-08, pending plan (not yet): "way is a real thing a good review process could do; jig's triage does   not do it yet."
+- 2026-12-08, historical code narration: "the four unexported helpers `gate.go` used to wire together inline" and "`Gate` itself now calls `FoldBefore`"
+- 2026-12-08, earlier-default narration: "the earlier default returned the cheapest rung itself, only what `Gate` picks before any builder has dispatched, the wrong default once a ticket has slices."
 
 ### docs/adr/0010-ticket-dependencies-live-on-the-ticket.md
 - 2026-12-08, jig build name: "**Amended by the phases build**:"
 - 2026-12-08, pending plan (later enforcement): "Enforcing this is out of scope for this ticket - today nothing stops a stacked child from starting early - but the dependency's own kind is defined now so that the later enforcement has one clear rule to implement rather than inventing one against whatever trackers happen to expose by then."
+
+### docs/adr/0011-the-store-runs-git-in-process.md
+- 2026-12-08, time-bound "now"/"as before": "which jig now writes into", "keeps the git program, as before."
 
 ### docs/adr/0012-intent-provenance.md
 - 2026-12-08, status (planned, not yet built): "A later source, `"inferred"` (a planned addition, not yet built: reading Claude Code transcripts for a file-overlap match), is a hint rather than binding:"
@@ -307,20 +337,27 @@ Every branch is now built outside jig, so there is no separate entry for one: `j
 
 ### docs/adr/0013-a-ticket-branch-is-recorded.md
 - 2026-12-08, build narration (removed notes directory): "The retrieval notes were a per-ticket file kept in the repository so a later session could skip a search. Publish now commits nothing on the branch: the memorize commit above no longer exists, the notes' directory is removed from the repository, and origin's branch is exactly the reviewed head."
+- 2026-12-08, version-bound wording: "A ticket of this version whose green claims all failed verification", "since only this version adopts."
+- 2026-12-08, past-behavior narration: "`pool.Acquire` kept an existing local branch as it was, so a lease of a branch that someone else keeps pushing to fell behind and stayed there."
 
 ### docs/adr/0014-demo-session-at-the-gate.md
 - 2026-12-08, open work (follow-up): "that summary. Keeping an env class up for a demo is a follow-up."
 - 2026-12-08, who decided: "The owner's decision draws that line at the render"
 - 2026-12-08, backstory (gate finding): "unrewritten rather than fixing it. A gate finding showed that reference form is exactly the one `gh` does not reliably rewrite - a bare path - so every published body, images included, carried dead relative"
 - 2026-12-08, build narration (build-time call): "This reverses the build-time call that publish"
+- 2026-12-08, time-bound "now": "`renderDemoSection` now renders"
+- 2026-12-08, dangling "This fixture's": "This fixture's own `gh` stub"
 
 ### docs/adr/0015-gate-fix-budget-and-risk-floor.md
 - 2026-12-08, backstory (earlier incident): "An earlier incident (not in this repo) showed 8 gate rounds on low-risk findings   alone,"
+- 2026-12-08, time-bound "today/now" (4 spots): "keeps today's id", "does today.", "which now carries", "`findings.yaml` now carries"
 
 ### docs/adr/0018-builders-test-narrowly.md
 - 2026-12-08, jig-own measurement: "jig's own slowest package takes about 9 minutes on a Windows dev machine,"
 - 2026-12-08, date in heading: "## Amendment: no background shell runs (2026-10-06)"
 - 2026-12-08, build run, who decided: "On a store-layout build, a Sonnet builder ran the full suite with the shell's background option and ended its turn "waiting for the notification": nothing was committed and the attempt was lost. The owner had chosen to measure before guarding shell calls (ADR 0024); this is the recurrence that decision waited for."
+- 2026-12-08, one run's model: "A Sonnet builder ran"
+- 2026-12-08, time-bound "now": "`--settings` env now also sets"
 
 ### docs/adr/0019-builders-open-on-sonnet-and-climb-on-failure.md
 - 2026-12-08, date, first-ticket backstory: "The first ticket measured on this (2026-10-06) paid for that order:"
@@ -382,6 +419,7 @@ Every branch is now built outside jig, so there is no separate entry for one: `j
 - 2026-12-08, stale location: "- A record is `<ticket>/tracker/github.yaml` or `charts/<name>/github.yaml`   with `repo`, `issue` and `node_id`, and a `synced:` block"
 - 2026-12-08, backstory (README demo run): "Recording the README demo against a store with an origin and a mirror found the gap in "goes in with the next checkpoint's commit": `jig publish --pr` is"
 - 2026-12-08, pending (not built): "would remove that wait; it is not built."
+- 2026-12-08, one-time handoff procedure of jig's own migration: ", and the first real sync afterward reports\n  zero changes and no drift when the two agree, which is how the operator\n  confirms the handoff."
 
 ### docs/adr/0031-store-layout-v2-and-its-migration.md
 - 2026-12-08, build narration (earlier slice of this ticket): "Both landed with an area key on every id (ADR 0028's `ticket_format` replaced by `keys:`, an earlier slice of this same ticket): an id"
@@ -398,6 +436,7 @@ Every branch is now built outside jig, so there is no separate entry for one: `j
 - 2026-12-08, build narration: "Where the build landed differently from this map:"
 - 2026-12-08, build status: "A session stating its intent at claim is not built."
 - 2026-12-08, build narration: "for what the build changed in them;"
+- 2026-12-08, time-bound ("today"): "(Claude Code today; Codex"  -> "(Claude Code; Codex"
 
 ### docs/adr/0033-phases-are-asked-for-by-prompt.md
 - 2026-12-08, first-run backstory: "The first run of a whole ticket, brief to pull request, in one session, found the rest:"
@@ -410,10 +449,13 @@ Every branch is now built outside jig, so there is no separate entry for one: `j
 - 2026-12-08, who decided, date: "The owner's rule (2026-10-26): jig does not run"
 - 2026-12-08, pending (not built): "which ADR 0026 named as later uses of the plane, are not built:"
 - 2026-12-08, change-history: "The ledger no longer records which starting points a session was handed. Nothing read that record."
-
+- 2026-12-08, time-bound ("Today"): "Today, when a store's config" -> "Under ADR 0032, when a store's config"
 
 ### docs/adr/0035-start-to-finish-and-recommendations-are-separate.md
 - 2026-12-08, owner attribution and date: "The owner's rule (2026-10-27): running from start to finish means"
+- 2026-12-08, README recording production narration: "The README's recording read \"Take SHOP-1 from brief to PR ... go with your recommendations, then build it, review it and publish it\", so the one run showed both at once, and a prompt that only named the phases already gave the publish away."
+- 2026-12-08, recording narration: "and in the recording it looks like the person answering them"
+- 2026-12-08, recording narration: "- The README's recording asks without recommendations, so the session's questions and the approvals show the person answering them."
 
 ### docs/adr/0036-the-reviewer-probes-the-critical-paths-and-jig-keeps-the-probes.md
 - 2026-12-08, dates and PR number in amendment: "**Amended 2026-11-24:** the reach step added on 2026-11-22 (develdeco/jig#530: before probing, every round listed what the change reaches past the code it alters, and read it) was tried and taken out. On the next chart run, five tickets took 6 to 11 rounds, and the rounds after the first found 29 new medium findings, against 6 across the 14 tickets reviewed before it."
@@ -428,7 +470,12 @@ Every branch is now built outside jig, so there is no separate entry for one: `j
 - 2026-12-08, demo PR numbers: "the one #26's round 2 picked." and "a gap found then costs another round: #26 would have gone like #24, in three rounds."
 - 2026-12-08, pending plan (bring back on repeat): " The branch `parked/builder-probes-and-pinned-text` keeps them, to bring back if later runs show the same miss on two or more tickets."
 - 2026-12-08, pending plan: " Recording escapes, to tune the reviewer's effort per scope (ADR 0023) and to grow the review eval's corpus from real misses, is left to its own ADR."
-
+- 2026-12-08, one review episode told as a story; restored as evidence after a check found the rewrite stated it as general law. Original passages:
+  - "A gate round after the first reviews the delta since the last reviewed head (`scope: delta`), and `must_review` and `reviewed_paths` prove it read every file the delta changed. Nothing records which behavior a round tested. In two pull requests of the demo shop the same fix to `cart.Total` passed every oracle with a test suite that pinned no line total's quantity factor: dropping the factor changed no test result."
+  - "- Both round-1 reviewers had `scope: full`, read all of `cart.go`, made one mutation check each (of the rounding term), found that gap and missed this one."
+  - "- Both round-2 reviewers read `cart.go` again and mutated the rounding term again to confirm its fix. One went on to the quantity factor and found the gap, so that ticket took three rounds. The other stopped there and went clean, so its pull request was published with the gap."
+  - "- A third round checked seven mutants, one per term of the function, in one script, in 2m05s: the cheapest of the five review rounds (the others took 1m38s to 2m55s)."
+  - "The miss was in what a reviewer probed, not in what it read or in the round's scope: a review of the whole change missed it twice. Which mutations a reviewer makes follows what is salient, usually the open finding. The review skill allowed a mutation check but never asked for one, nothing recorded it, and no round knew what an earlier one had checked."
 ### docs/adr/0037-a-chart-is-run-from-the-main-session.md
 - 2026-12-08, owner/date: "The owner walked a harness session beside `jig tui` through the whole flow in a mockup session (2026-10-29, six frames) and approved its shape. It showed four gaps in what jig did that day."
 - 2026-12-08, owner attribution: "The owner decided that a screen that waits on a merge is read again on a timer, every two minutes."
@@ -439,23 +486,34 @@ Every branch is now built outside jig, so there is no separate entry for one: `j
 - 2026-12-08, session ran out of context, owner/date: "The main session ran out of context once, in the publish work (rendering bodies, picking demos, keeping each pull request within the CI budgets), not while briefing, and it had spent a share of its context on seven briefs. The owner decided the `chart` skill hands both to subagents. What the owner left open was taken at the recommended answer (2026-11-03, take them, continue)."
 - 2026-12-08, run-incident phrasing: "It spent its context on seven briefs, and the questions wait on the drafts."
 - 2026-12-08, build size bookkeeping: "- The skill text grew by at most 150 net bytes, inside the budget the chart skill shares with ADRs 0044 and 0045 (6000 bytes and 100 lines)."
+- 2026-12-08, episode narration of a walkthrough session: "Walking a harness session beside `jig tui` through the whole flow showed four gaps."
+- 2026-12-08, stale/time-bound claim about a branch (ADR 0039 since gives the worktree advice): "That is advice `jig next` does not give on this branch, and the panel reads nothing new."
 
 ### docs/adr/0038-a-published-stacked-ticket-can-be-behind.md
 - 2026-12-08, dates in prose: "**Amended 2026-11-21:**" and "**Amended 2026-11-22:**"
 - 2026-12-08, follow-up: " One stack-aware derivation for every reader is a follow-up."
+- 2026-12-08, episode narration: "Finishing that work showed three more gaps."
 
 ### docs/adr/0039-jig-advises-a-tickets-worktree-and-makes-none.md
 - 2026-12-08, follow-up: " Reading git's worktree records in process is a follow-up if the git budget asks for it."
 
 ### docs/adr/0040-a-chart-is-made-and-checked-by-verbs.md
 - 2026-12-08, owner attribution: "The owner dropped it: the verbs people already use keep their names,"
+- 2026-12-08, time-bound: "A chart folder made by hand before this still works"
+
+### docs/adr/0041-a-subagents-spend-is-its-own-tickets.md
+- 2026-12-08, time-bound "now": "A subagent's tokens now count against"
 
 ### docs/adr/0042-every-oracle-runs-through-sh.md
 - 2026-12-08, run story: "The 2026-11-02 chart run built seven tickets whose oracles all used sh quoting, such as `go test ./internal/x -run 'A|B'`: cmd reads the `|` as a pipe into a command named `B'`, so every one of those oracles failed `jig verify` on Windows while it passed on Linux and macOS. The run verified them only because the session put a stand-in for cmd.exe first on PATH, one that handed such commands to sh. A Windows gate would have failed the slices as written."
+- 2026-12-08, time-bound "now": "jig on Windows now needs Git"
 
 ### docs/adr/0044-a-multi-repo-ticket-is-built-by-nested-builders.md
 - 2026-12-08, PR number and first-version story: "The first version kept one claim per session, so only the latest claimer was held; the review of #213 found it, and `TestSubagentStopHoldsEachClaimHolder` covers two claimers at once."
 - 2026-12-08, past-run note: " It passed on Claude Code 2.1.232."
+- 2026-12-08, episode narration of an open question: "The open question was whether a subagent can start a subagent of its own and still be told apart by the hooks."
+- 2026-12-08, episode narration ("proven first"): "**The nesting was proven on the real CLI first.**"
+- 2026-12-08, time-bound "now": "and a test now says so."
 
 ### docs/adr/0045-an-overlap-in-a-chart-run-is-a-stacked-edge.md
 - 2026-12-08, first-version story and PR number: " (The first version listed a stacked pair again once the parent's round was clean; the review of #213 found it.)"
@@ -465,12 +523,19 @@ Every branch is now built outside jig, so there is no separate entry for one: `j
 - 2026-12-08, issue number: "(develdeco/jig#198)"
 - 2026-12-08, owner/date: " The owner asked, on 2026-11-04, for the review's independence to be recorded and not enforced."
 - 2026-12-08, issue number and draft numbering: "(develdeco/jig#198, closed unmerged; its draft was numbered 0043)"
+- 2026-12-08, time-bound "now": "review notes now open with every reviewer round"
 
 ### docs/adr/0047-after-a-chart-verdict-the-prompts-intent-decides.md
 - 2026-12-08, owner/date: "The owner clarified (2026-11-05) that the question was asked too often and too uniformly."
+- 2026-12-08, time-bound: "Before this, the chart run took the whole chart, so naming two tickets built them all."
+- 2026-12-08, time-bound "today's": "A done unnamed blocker keeps today's rules."
 
 ### docs/adr/0049-a-skill-is-a-short-core-with-reference-files.md
 - 2026-12-08, run incident: "trimming a skill to fit dropped rules twice in one run, each time"
+- 2026-12-08, episode narration: "trimming a skill to fit dropped rules, each time a review round to put back."
+
+### docs/adr/0051-heavy-runs-share-the-machine-by-measured-need-in-arrival-order.md
+- 2026-12-08, time-bound "now": "The oracle line now carries"
 
 ### docs/adr/0052-jig-witnesses-a-run-and-starts-none.md
 - 2026-12-08, pending work: " for the work that removes the states built on them."
@@ -500,6 +565,7 @@ Every branch is now built outside jig, so there is no separate entry for one: `j
 
 ### docs/adr/0061-land-is-a-phase-the-session-merges-at-the-persons-word.md
 - 2026-12-08, pending work: " What the mirror shows of a landing, and the order across issues, are later entries."
+- 2026-12-08, time-bound "today": "as it merges a ticket into the target today."
 
 ### docs/adr/0062-a-container-publishes-once-its-children-have-landed.md
 - 2026-12-08, pending work: "`func(Container) ([]Unmet, error)`, empty here; ... A later ticket adds an entry, and nothing else changes." (reworded to "A new precondition is one more entry")
@@ -518,7 +584,6 @@ Every branch is now built outside jig, so there is no separate entry for one: `j
 
 ### docs/adr/0069-the-mirrors-card-never-runs-ahead-of-the-issue.md
 - 2026-12-08, unverified status clause: "and whether GraphQL's `closeIssue` changes it was not checked against GitHub." (now "and GraphQL's `closeIssue` is not used to correct a reason"; `closeIssue` is used elsewhere in internal/mirror/github/client.go only to close as not planned)
-
 
 ### Go comments
 

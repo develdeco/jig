@@ -25,12 +25,17 @@ no ticket and answers the session's two questions:
 
 A prompt that names several phases is a start-to-finish run: the session runs
 the phases one after another, each with its skill, without waiting for a prompt
-per phase, and still asks the person every decision; each skill starts and ends
-with `jig next`, which says where the ticket stands and what comes next. The TUI
-shows the five steps with how long each has taken and their total; under them
-the step under way, its part under way opened with how far it has come, what it
-is and its latest move; then one activity log, newest first, each line tagged
-with its step and sub-step:
+per phase, and still asks the person every decision. Each skill starts and ends
+with `jig next`, which says where the ticket stands and what comes next.
+
+The TUI shows:
+
+- the five steps, with how long each has taken and their total;
+- the step under way, with its part under way opened: how far it has come, what
+  it is and its latest move;
+- one activity log, newest first, each line tagged with its step and sub-step.
+
+The run goes like this:
 
 1. **Brief.** The prompt names no ticket, so intake makes the issue and its chart with
    `jig chart new --need`, `jig graduate` mints SHOP-1, and the TUI opens it. It drafts `brief.md` and
@@ -73,9 +78,8 @@ to the session, and the run would need no one.
 
 By default each phase waits for its own prompt ("Plan SHOP-1", "Build SHOP-1",
 "Review SHOP-1", "Publish SHOP-1"), in one session or in several, so a person
-can look at each outcome before the next; a phase asked for before it is ready
-is refused with what the ticket needs. Enter opens a step's screen with its
-records.
+can look at each outcome before the next. A phase asked for before it is ready
+is refused with what the ticket needs.
 
 ## Getting started
 
@@ -120,13 +124,18 @@ and stops with the prompt that asks for the next one.
 | "Take checkout to PR" (a chart; or "Continue checkout") | a chart run from this session: briefs every ticket with you up front, then one build subagent per ticket in its own worktree, each reviewed by a subagent of its own; asks you what a subagent cannot, relays your answers and asks for the publish approvals together; stops at a ticket behind a `merged` dependency | derives the chart's standing (`jig next checkout`), holds a build subagent at its stop until its commits are verified, and tells each agent only what it has not heard |
 | "... and go with your recommendations" | answers its own questions and approvals with what it recommends, in one phase or a whole run | records them as the session's, never as yours |
 
-Four moments need you: agreeing on the brief, answering a question a session
-asked, deciding what a review asks, and approving the pull request. A run from
-start to finish still asks you each of them; only a prompt that says "go with
-your recommendations" hands them over: a brief the session approves for you is
-recorded as its approval, not yours, and a publish handed over is the session's
-own push, recorded with `jig publish --pr`. Ask for both, and the run needs no
-one. Everything else is the session's work, proven by jig.
+Four moments need you:
+
+1. agreeing on the brief;
+2. answering a question a session asked;
+3. deciding what a review asks;
+4. approving the pull request.
+
+A run from start to finish still asks you each of them. Only a prompt that says
+"go with your recommendations" hands them over: a brief the session approves
+for you is recorded as its approval, not yours, and a publish handed over is the
+session's own push, recorded with `jig publish --pr`. Ask for both, and the run
+needs no one. Everything else is the session's work, proven by jig.
 
 **You need** `git` with an identity (jig authors every store commit as you) and a
 harness. Claude Code is proven end to end; hook files for Codex, Gemini CLI,
@@ -135,94 +144,139 @@ Cursor, GitHub Copilot and OpenCode are written from their documentation.
 
 ## The TUI
 
-`jig tui` is a view of everything in flight, built on the same stream `jig
-events --follow` prints. A ticket is five steps taken in order (brief, build,
-review, publish, land), each with how long it has taken (the step under way counting
-on, the steps' total in the panel's title) and its state in a few words:
-"approved by <name> (person) · 5 sections, 3 slices", "1 of 3 green ·
-slice clamp is being built", "round 2 open · reviewer 2 (Claude Code · Opus 5) is reading the
-change", "pull request opened · <url>". The steps are the same answer `jig next`
-gives, so the screen and the command never disagree about where a ticket stands.
-Under them a block named after the step under the cursor lists what the step is
-made of (the brief drafted, its slices written and its approval; each slice of
-the build; each review round with its asks and fixes; the publish's body, pull
-request and changelog, with your approval first when jig pushes for you), each
-with its state. The part that matters now (your turn, a failure, else the work under way)
-opens: its line shows how far it has come (`claimed ━━ run ──
-verified` for a slice) and how long it has run, and under it are fields that
-say what it is (a slice's goal, who holds it, what checks it and its commit; a
-round's reviewer; the brief's sections and slices; the pull request's branch)
-and one live line, the latest move and how long ago it was made. The others stay
-one line, a done one with what it produced and how long it took. Under that is
-the ticket's activity, newest first: every line jig recorded and every call its
-sessions made, in the words each session gave the call ("Run the cart tests",
-"Mutation check: drop the rounding term"), each tagged with its step and
-sub-step (`build·clamp`, `review·r2`), and told in words:
-a session by the role it plays (planner, builder, reviewer, or reviewer subagent
-when the session that built the change also reviewed it; a reviewer with its
-harness and model too), a slice by its goal, a commit by its subject. Each
-activity line names the sub-step it advances ("slice clamp", "round 1", "body").
-Enter opens a step's screen, which shows the records behind it: the brief's
-sections and the slices that cite them, the build's slices with their workspace
-and oracle, their commits and every oracle run (with the end of a failed one),
-each review round with its reviewer, what it sent back and the asks it left, and
-the pull request's body and changelog. `jig tui` opened on no ticket opens the
-first ticket a session creates after it started (a brief verdict mints it; a
-chart verdict creates none), until you press a key; `jig tui SHOP-1` can be open
-before SHOP-1 exists, and fills in when it does. `jig tui 48` opens what the
-tracker item 48 is bound to (an issue opens its plan); an item with no record is
-refused, and `jig next 48` reads it.
+`jig tui` is a view of everything in flight, built on the same stream
+`jig events --follow` prints. Every action it takes is a jig command, recorded
+with your provenance.
 
-Every move is one key. `1` to `5` open a ticket's steps from any of its screens,
-`[` and `]` go to the previous and next sibling (the header says the place, `2
-of 5`), `h` goes to the project's list, `c` to the ticket's chart and `o` opens
-its pull requests; the mouse wheel moves the cursor and a click on a row selects
-it. `?` lists every key of the screen, and says why the ones that cannot run
-now cannot.
+### Opening it
 
-Every panel of a screen is a pane with a cursor of its own: `tab` and `shift+tab`
-move the focus from one to the next (the lit border and the hint line name the
-pane that has it), the arrows move in that pane, and `enter` opens what the row
-under the cursor is about (a slice from the build's sub-steps, the slice, round
-or question an activity line names). `z` shows the focused pane over the whole
-screen and `z` or `esc` brings the screen back.
+- `jig tui` on no ticket opens the first ticket a session creates after it
+  started (a brief verdict mints it; a chart verdict creates none), until you
+  press a key.
+- `jig tui SHOP-1` can be open before SHOP-1 exists, and fills in when it does.
+- `jig tui 48` opens what the tracker item 48 is bound to (an issue opens its
+  plan); an item with no record is refused, and `jig next 48` reads it.
 
-What the screen cuts ends in `…`, and nothing cut is lost: `space` lays the row
-under the cursor out whole where it stands (a pane with no rows lays out every
-line it cut, and with nothing cut in the focus the last command's line), and
-`space` again folds it back. A click on the `…` does what `space` does. A row
-taller than its pane is read by lines with `up` and `down`, and `z` gives it the
-whole body. What is expanded lasts as long as its screen.
+### A ticket's screen
 
-`/` on the main screen opens a search line: type, and the list narrows as you type to the
-rows whose words start with every word you typed, in any order - an id (`shop-11`) or its number
-(`11`), a word of the title, a kind (`issue`), a chart, a state (`waiting`, `landed`, `closed`) or a
-pull request's number (`287`, `#287`). The letters that matched are lit, a task's issue stays above
-it, and folded groups open for the search. The header counts the matches, `enter` opens the row under
-the cursor and `esc` clears the search and puts the cursor back where it was.
+- **Steps.** A ticket is five steps taken in order (brief, build, review,
+  publish, land), each with how long it has taken (the step under way counting
+  on, the steps' total in the panel's title) and its state in a few words:
+  - "approved by <name> (person) · 5 sections, 3 slices"
+  - "1 of 3 green · slice clamp is being built"
+  - "round 2 open · reviewer 2 (Claude Code · Opus 5) is reading the change"
+  - "pull request opened · <url>"
+
+  The steps are the same answer `jig next` gives, so the screen and the command
+  never disagree about where a ticket stands.
+- **Parts.** Under them a block named after the step under the cursor lists
+  what the step is made of, each with its state: the brief drafted, its slices
+  written and its approval; each slice of the build; each review round with its
+  asks and fixes; the publish's body, pull request and changelog, with your
+  approval first when jig pushes for you.
+- **The part that matters now** (your turn, a failure, else the work under way)
+  opens. Its line shows how far it has come (`claimed ━━ run ── verified` for a
+  slice) and how long it has run. Under it:
+  - fields that say what it is: a slice's goal, who holds it, what checks it
+    and its commit; a round's reviewer; the brief's sections and slices; the
+    pull request's branch;
+  - one live line: the latest move and how long ago it was made.
+
+  The other parts stay one line, a done one with what it produced and how long
+  it took.
+- **Activity**, newest first: every line jig recorded and every call its
+  sessions made, in the words each session gave the call ("Run the cart tests",
+  "Mutation check: drop the rounding term").
+  - Each line is tagged with its step and sub-step (`build·clamp`, `review·r2`)
+    and names the sub-step it advances ("slice clamp", "round 1", "body").
+  - A session is named by the role it plays (planner, builder, reviewer, or
+    reviewer subagent when the session that built the change also reviewed it;
+    a reviewer with its harness and model too), a slice by its goal, a commit by
+    its subject.
+
+Enter opens a step's screen, with the records behind it: the brief's sections
+and the slices that cite them; the build's slices with their workspace and
+oracle, their commits and every oracle run (with the end of a failed one); each
+review round with its reviewer, what it sent back and the asks it left; the pull
+request's body and changelog.
+
+### Keys
+
+Every move is one key, and `?` lists every key of the screen, with why the ones
+that cannot run now cannot. Every panel of a screen is a pane with a cursor of
+its own.
+
+| Key | What it does |
+|---|---|
+| `1` to `5` | open a ticket's steps, from any of its screens |
+| `[`, `]` | the previous and next sibling (the header says the place, `2 of 5`) |
+| `h`, `c`, `o` | the project's list, the ticket's chart (on an issue's plan, `c` on a task goes up to its issue), its pull requests |
+| `m` | on an issue's plan, the chart's map |
+| `r` | on a chart's screen, read its standing now |
+| `tab`, `shift+tab` | move the focus from one pane to the next; the lit border and the hint line name the pane that has it |
+| arrows | move the cursor in the focused pane; the mouse wheel moves it too, and a click on a row selects it |
+| `enter` | open what the row under the cursor is about (a slice from the build's sub-steps; the slice, round or question an activity line names) |
+| `z` | show the focused pane over the whole screen; `z` or `esc` brings the screen back |
+| `space` | lay the row under the cursor out whole, where it stands; `space` again folds it back |
+| `/` | search the main screen |
+| `a` | answer a session's question |
+| `k`, `d` | keep or dismiss a review's ask |
+| `g` | open a review round |
+| `p` | approve and publish: after your `y` it pushes the branch and opens the pull request |
+
+What the screen cuts ends in `…`, and nothing cut is lost: `space` (above) lays
+it out.
+
+- On a pane with no rows, `space` lays out every line it cut; with nothing cut
+  in the focus, the last command's line. A click on the `…` does what `space`
+  does.
+- A row taller than its pane is read by lines with `up` and `down`, and `z`
+  gives it the whole body.
+- What is expanded lasts as long as its screen.
+
+`/` opens a search line, and the list narrows as you type to the rows whose
+words start with every word you typed, in any order:
+
+- an id (`shop-11`) or its number (`11`);
+- a word of the title, a kind (`issue`) or a chart;
+- a state (`waiting`, `landed`, `closed`);
+- a pull request's number (`287`, `#287`).
+
+The letters that matched are lit, a task's issue stays above it, and folded
+groups open for the search. The header counts the matches, `enter` opens the row
+under the cursor, and `esc` clears the search and puts the cursor back where it
+was.
+
+### Charts
 
 A chart is a row on the main screen after the tickets, with how many of its
-tickets published. Enter opens its screen: the chart's map (destination, what
-was decided, the fog), its tickets with the same five step marks and what each
-waits for ("waits for SHOP-2 merged · its PR is open") or is ready for, the run
-(what to say to your agent, the briefs to write, the build waves, and where it
-ends) and the tickets' activity together. Under the tickets, a Detail panel shows
-the ticket under the cursor: each slice being built, how far it has come, the
-session that holds it and the agent that claimed it, and an agent jig held at its
-stop until the ticket moves on. It reads what the screen already has, so moving
-the cursor runs nothing. The keys act on the ticket under the
-cursor, and the screen is the standing `jig next <chart>` prints, read again once
-its tickets' events quiet down; a merge on the host writes no line, so while the
+tickets published. Enter opens its screen:
+
+- the chart's map: destination, what was decided, the fog;
+- its tickets, with the same five step marks and what each waits for ("waits
+  for SHOP-2 merged · its PR is open") or is ready for;
+- the run: what to say to your agent, the briefs to write, the build waves, and
+  where it ends;
+- the tickets' activity together. An agent jig holds back at its stop is an
+  activity line of its own ("⏸ agent 4f2a91c0 held at its stop · commit 7f03c55
+  for slice apply has no recorded result").
+
+Under the tickets, a Detail panel shows the ticket under the cursor: each slice
+being built, how far it has come, the session that holds it and the agent that
+claimed it, and an agent jig held at its stop until the ticket moves on. It
+reads what the screen already has, so moving the cursor runs nothing. The keys
+act on the ticket under the cursor.
+
+The screen is the standing `jig next <chart>` prints, read again once its
+tickets' events quiet down. A merge on the host writes no line, so while the
 chart ends at a merge the screen reads it every two minutes, and `r` reads it
-now. An agent jig holds back at its stop is an activity line of its own ("⏸ agent
-4f2a91c0 held at its stop · commit 7f03c55 for slice apply has no recorded result").
+now.
 
-A chart that plans an issue opens on the issue's plan instead, and so does the issue's own row: the need, the tasks with where each landed (a multi-task's tasks under it), and the issue's branch, suite, pull request and landing, one line each. `m` shows the chart's map, `c` on a task goes up to its issue, and esc comes back.
-
-From it you answer a session's question (`a`), keep or dismiss a review's ask
-(`k`, `d`), open a review round (`g`), and approve and publish (`p`: after your
-`y` it pushes the branch and opens the pull request). Every action it takes is a
-jig command, recorded with your provenance.
+A chart that plans an issue opens on the issue's plan instead, and so does the
+issue's own row: the need, the tasks with where each landed (a multi-task's
+tasks under it), and the issue's branch, suite, pull request and landing, one
+line each. `m` shows the chart's map, `c` on a task goes up to its issue, and
+`esc` comes back.
 
 ## What jig tells your session
 
@@ -231,13 +285,14 @@ moments, and a directory in no project gets nothing:
 
 - **Session start**: what `jig here` prints - the project, the ticket the branch
   names, its slices and their states, open questions, commits not yet verified,
-  and the prompt that asks for the ticket's next phase; on a branch with no ticket,
-  that work asked for without one is planned first with the intake skill, which
-  writes the need first, makes an issue and its chart for each need, and
-  decides brief or chart for each (a need raised later is another issue).
-  The harness's session id is set as `JIG_SESSION` for the session's shell
-  commands where the harness allows it (Claude Code does), and asked of the
-  agent where it does not.
+  and the prompt that asks for the ticket's next phase.
+  - On a branch with no ticket, it says that work asked for without one is
+    planned first with the intake skill, which writes the need first, makes an issue
+    and its chart for each need, and decides brief or chart for each (a need
+    raised later is another issue).
+  - The harness's session id is set as `JIG_SESSION` for the session's shell
+    commands where the harness allows it (Claude Code does), and asked of the
+    agent where it does not.
 - **A commit lands**: git's post-commit hook or the harness's PostToolUse hook
   records it and starts nothing. The builder runs `jig verify` in its own
   worktree, in the foreground or as the harness's background task: the slice's
@@ -261,14 +316,16 @@ and `<jig home>/logs/observe.log` has what went wrong.
 ## Setups
 
 `jig setup` always names its scope: `--global` (you, on this machine), `--here`
-(the project you are in; `jig attach` is the same) or `--project <name>`. The
-pieces are `--skills`, `--hooks`, `--githook` and `--hint`, and `--artifacts` is
-all four. `jig doctor` lists what is in place and what each missing piece costs,
-and `--uninstall` takes away exactly what the same flags wrote. Globally,
-Claude Code's skills, hooks and hint go in `~/.claude`, or in
-`$CLAUDE_CONFIG_DIR` when it is set, where Claude Code reads them: run `jig
-setup` and `jig doctor` with the same `CLAUDE_CONFIG_DIR` as the sessions they
-serve, once for each directory you use.
+(the project you are in; `jig attach` is the same) or `--project <name>`.
+
+- The pieces are `--skills`, `--hooks`, `--githook` and `--hint`;
+  `--artifacts` is all four.
+- `jig doctor` lists what is in place and what each missing piece costs, and
+  `--uninstall` takes away exactly what the same flags wrote.
+- Globally, Claude Code's skills, hooks and hint go in `~/.claude`, or in
+  `$CLAUDE_CONFIG_DIR` when it is set, where Claude Code reads them. Run
+  `jig setup` and `jig doctor` with the same `CLAUDE_CONFIG_DIR` as the sessions
+  they serve, once for each directory you use.
 
 | You are | Run | What you get |
 |---|---|---|
@@ -321,45 +378,51 @@ trackers:
       project: https://github.com/orgs/your-org/projects/7
 ```
 
-A project of a personal account is `https://github.com/users/<login>/projects/<n>`.
-Issues live in `repo:`; jig creates the project's `Status` and `Store ID` fields
-on its first sync. The `gh` token needs the `project` scope. A `publish-terms.txt`
-in the jig home names terms that must never reach a public issue. Edits made on
-GitHub to fields jig owns are reported as drift and overwritten;
-`jig trackers sync --dry-run` shows what a sync would change. What jig knows of
-each issue is kept in the store's `trackers/` tree, one record and one link to
-the ticket per issue, and a ticket closed with `jig close` has its issue closed.
+- A project of a personal account is `https://github.com/users/<login>/projects/<n>`.
+- Issues live in `repo:`; jig creates the project's `Status` and `Store ID`
+  fields on its first sync. The `gh` token needs the `project` scope.
+- A `publish-terms.txt` in the jig home names terms that must never reach a
+  public issue.
+- Edits made on GitHub to fields jig owns are reported as drift and
+  overwritten; `jig trackers sync --dry-run` shows what a sync would change.
+- What jig knows of each issue is kept in the store's `trackers/` tree, one
+  record and one link to the ticket per issue.
+- A ticket closed with `jig close` has its issue closed.
 
 Stores made by an older jig are upgraded with `jig store migrate`; its `-h`
 explains each step.
 
 ## Safety
 
-jig starts no coding session. On your machine it runs `git`, `gh`, your repo's
-own oracle commands (in a detached worktree of the commit, bounded by the
-manifest's `timeout:`, 30 minutes by default), and itself. It runs no context
-tool for a session: finding the code is the session's job, with its own
-tools. It edits your settings and memory files only after a yes, keeps
-everything in them that is not its own, and its uninstall takes out only what
-it wrote. The machine ledger, under
-the jig home, records for sessions in jig projects the first 400 bytes of each
-command and the files touched. With git's global hook installed (`--githook`,
-part of `--artifacts`) it also records every commit made on the machine, in any
-repository: its hash, branch and directory. The ledger never enters the store.
+- **What jig runs.** jig starts no coding session. On your machine it runs
+  `git`, `gh`, your repo's own oracle commands (in a detached worktree of the
+  commit, bounded by the manifest's `timeout:`, 30 minutes by default), and
+  itself. It runs no context tool for a session: finding the code is the
+  session's job, with its own tools.
+- **What it edits.** It edits your settings and memory files only after a yes,
+  keeps everything in them that is not its own, and its uninstall takes out
+  only what it wrote.
+- **What it commits.** `jig share` is the one verb that commits to your
+  repository: after your yes it commits `jig.yaml` on the branch you have
+  checked out and pushes it. Otherwise the ticket branch is pushed only by
+  `jig publish` after your confirmation, or by your own session, and jig makes
+  no commit on it.
+- **What it records.** The machine ledger, under the jig home, records for
+  sessions in jig projects the first 400 bytes of each command and the files
+  touched. With git's global hook installed (`--githook`, part of
+  `--artifacts`) it also records every commit made on the machine, in any
+  repository: its hash, branch and directory. The ledger never enters the
+  store.
+- **What a reviewer reads.** A review round with no brief and no stated intent
+  reads the local Claude Code transcripts of the sessions that worked the
+  ticket (the ones jig's machine ledger names, else a search of your
+  transcripts by the files the change touched), and hands the reviewer an
+  excerpt of the best match's text (no tool calls). State the intent with a
+  brief, `--intent` or `--doc` when a session's text must not reach a reviewer.
+- **What it serves.** `jig brief show` listens on 127.0.0.1 only, and answers
+  only requests that name a local host.
 
-`jig share` is the one verb that commits to your repository: after your yes it
-commits `jig.yaml` on the branch you have checked out and pushes it. Otherwise
-the ticket branch is pushed only by `jig publish` after your confirmation, or by
-your own session, and jig makes no commit on it.
-
-A review round with no brief and no stated intent reads the local Claude Code
-transcripts of the sessions that worked the ticket (the ones jig's machine ledger
-names, else a search of your transcripts by the files the change touched), and
-hands the reviewer an excerpt of the best match's text (no tool calls); state the
-intent with a brief, `--intent` or `--doc` when a session's text must not reach a
-reviewer. `jig brief show` listens on 127.0.0.1 only, and answers only requests
-that name a local host. See
-[ARCHITECTURE.md](ARCHITECTURE.md#safety) and
+See [ARCHITECTURE.md](ARCHITECTURE.md#safety) and
 [.github/SECURITY.md](.github/SECURITY.md).
 
 ## Docs

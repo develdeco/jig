@@ -1,6 +1,6 @@
 # A skill is a short core with reference files
 
-Every session skill sat at or near the 100-line, 6000-byte cap. A new rule then cost an old one, and trimming a skill to fit dropped rules, each time a review round to put back. The cap guards something real, so raising it was not the answer; the detail most tickets never reach was.
+Every session skill sat at or near the 100-line, 6000-byte cap. A new rule then cost an old one, and trimming a skill to fit dropped rules that review then had to put back. The cap guards something real, so raising it was not the answer; the detail most tickets never reach was.
 
 ## Decision
 

@@ -80,13 +80,13 @@ once `jig requeue --from-brief-diff` has set its green slices back to queued,
 and reading the `verified` lines and the slices alone would let a ticket
 carried across an upgrade adopt a branch, for good, and drop its own green work
 out of every later round. A claim is not proof, so this fact decides only where
-there is no `verified` line to say better. A ticket of this version whose green
+there is no `verified` line to say better. A ticket with no `verified` line whose green
 claims all failed verification is then refused as well: a loud refusal it
 recovers from by minting a ticket for the branch, where adopting it would be
 silent and permanent. A slice in state `green` is the third, which every jig
 version writes only after the slice's commit verified. The commit list the
 adopted path needs is the `verified` lines' alone, and an adopted ticket has
-them, since only this version adopts.
+them, since only a jig that writes `verified` lines adopts.
 
 ## The start sha follows the branch until jig builds on it
 
@@ -120,8 +120,8 @@ against the target either.
 
 ## A lease is synced with its branch on origin
 
-`pool.Acquire` kept an existing local branch as it was, so a lease of a
-branch that someone else keeps pushing to fell behind and stayed there. The
+Keeping an existing local branch as it was would leave a lease of a
+branch that someone else keeps pushing to behind, for good. The
 rule is general, not a case of adoption: when the branch exists on origin,
 acquiring a lease (build, gate or publish) fetches, with `--prune` so that a
 branch deleted on origin is gone from the lease's view of it too, and compares

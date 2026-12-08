@@ -94,14 +94,14 @@ index).
 
 Conversion of file contents is part of this. A store is worked on in
 process only when its root `.gitattributes` is exactly
-`* -text -filter -ident -working-tree-encoding`, which jig now writes into
+`* -text -filter -ident -working-tree-encoding`, which jig writes into
 every store it creates: it unsets every attribute that changes the bytes
 stored or checked out, and a repository's own attributes win over the
 machine's attributes file, so the git program converts nothing either. A
 `.gitattributes` further down hands the commit to the git program. None of
 these decisions reads the machine's own git config, so a store behaves the
 same on every host. An existing store without the attributes keeps the git
-program, as before.
+program.
 
 What the machine's config would add is the one accepted difference,
 because the store's commits are jig's bookkeeping, not the user's work.

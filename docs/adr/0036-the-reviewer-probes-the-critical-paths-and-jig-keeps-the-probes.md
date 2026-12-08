@@ -6,11 +6,11 @@
 
 **Amended 2026-11-18:** a probe's `command` can be the finding's own `--oracle`: the narrowest command that covers the mutated term is the narrowest that proves its fix.
 
-A gate round after the first reviews the delta since the last reviewed head (`scope: delta`), and `must_review` and `reviewed_paths` prove it read every file the delta changed. Nothing records which behavior a round tested. In two pull requests of the demo shop the same fix to `cart.Total` passed every oracle with a test suite that pinned no line total's quantity factor: dropping the factor changed no test result.
+A gate round after the first reviews the delta since the last reviewed head (`scope: delta`), and `must_review` and `reviewed_paths` prove it read every file the delta changed. Nothing records which behavior a round tested. On the demo shop, the same fix to `cart.Total` passed every oracle in two pull requests with a test suite that pinned no line total's quantity factor: dropping the factor changed no test result.
 
-- Both round-1 reviewers had `scope: full`, read all of `cart.go`, made one mutation check each (of the rounding term), found that gap and missed this one.
-- Both round-2 reviewers read `cart.go` again and mutated the rounding term again to confirm its fix. One went on to the quantity factor and found the gap, so that ticket took three rounds. The other stopped there and went clean, so its pull request was published with the gap.
-- A third round checked seven mutants, one per term of the function, in one script, in 2m05s: the cheapest of the five review rounds (the others took 1m38s to 2m55s).
+- Two `scope: full` round-1 reviewers each read all of `cart.go`, made one mutation check (of the rounding term), found that gap and missed this one.
+- Two round-2 reviewers read `cart.go` again and mutated the rounding term again to confirm its fix. One went on to the quantity factor and found the gap, at the cost of a third round; the other went clean, and its pull request was published with the gap.
+- A round that checked seven mutants, one per term of the function, in one script took 2m05s: the cheapest of the five review rounds measured (the others took 1m38s to 2m55s).
 
 The miss was in what a reviewer probed, not in what it read or in the round's scope: a review of the whole change missed it twice. Which mutations a reviewer makes follows what is salient, usually the open finding. The review skill allowed a mutation check but never asked for one, nothing recorded it, and no round knew what an earlier one had checked.
 
