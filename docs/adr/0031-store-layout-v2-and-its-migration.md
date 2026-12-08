@@ -12,8 +12,8 @@ nothing ever checked it.
 
 Two decisions settle this: real tickets move under `tickets/<id>/`, and `schema_version` is
 enforced from the one place every command loads `project.yaml`. Both
-landed with an area key on every id (ADR 0028's `ticket_format` replaced
-by `keys:`, an earlier slice of this same ticket): an id is `<key>-<n>`,
+go with an area key on every id (ADR 0028's `ticket_format` replaced
+by `keys:`): an id is `<key>-<n>`,
 and a v1 store's ids, minted under one `ticket_format` string, already
 happen to be shaped the same way (a key, a dash, a number), which is what
 lets `jig store migrate` read them with the same pattern it reads a v2
@@ -113,13 +113,7 @@ amendment.
 Branches in the product repos, and the machine's evidence tree (keyed by
 old ids, which belong to tickets in flight the migration's own branch
 warning already tells the operator to finish first), are the operator's to
-carry forward, not jig's to rewrite. jig's own store's migration - the
-owner's rename map and the rehearsal-then-cutover procedure - runs after this ticket merges, using the command this ADR
-describes.
-
-## Amendment: jig's own store was migrated
-
-The last paragraph above said jig's own store would be migrated after this ticket merged. It was: the owner's rename map gave its 43 tickets nine area keys and kept every old id as an alias, a `pre-v2` tag marks the store as it was, and the v3 step followed. Each step was a reviewed pull request of its own, rehearsed first on a scratch clone, after the twelve stale leases of merged tickets (which the migration refuses to move past) were removed. The first sync after the move updated the 46 issues in place and created none.
+carry forward, not jig's to rewrite.
 
 ## Amendment: the tracker tree
 
@@ -131,4 +125,4 @@ Each remote item of the tracker tree became a folder, `trackers/<provider>/<scop
 
 ## Amendment: the ledger and the contract index are rewritten
 
-"Out of scope" above said every other history file is read by id and an old id resolves through its alias. That holds for the files a command opens by ticket, and not for two the store keeps by text: `ledger.md` and `platform/contract-index.md`. A publish writes one entry into each under the ticket's id, and `jig recall` reads the ledger's entries by the id in their headings, so after jig's own store migrated they named ids that no longer existed (an old id for what is now a new one). The migration now renames the ticket id in each ledger entry heading and each contract index line through the same rename map, and the dry run lists either file when it would rewrite it. A ticket the file holds more than once, from a publish that appended on every run, is left with its newest entry in the place of its first, and the dry run counts what it drops. The newest entry wins because a publish regenerates an entry whole from the ticket's current state, and every duplicate in the file goes, not only those the rename makes, so the result is the same on any store. Otherwise only the id changes: a title or an answer that mentions one is the person's words. Every new id differs from every old one (the map's keys must not clash with the old ids' own), so a file already renamed is not renamed again.
+"Out of scope" above said every other history file is read by id and an old id resolves through its alias. That holds for the files a command opens by ticket, and not for two the store keeps by text: `ledger.md` and `platform/contract-index.md`. A publish writes one entry into each under the ticket's id, and `jig recall` reads the ledger's entries by the id in their headings, so after a migration they would name ids that no longer exist (an old id for what is now a new one). The migration now renames the ticket id in each ledger entry heading and each contract index line through the same rename map, and the dry run lists either file when it would rewrite it. A ticket the file holds more than once, from a publish that appended on every run, is left with its newest entry in the place of its first, and the dry run counts what it drops. The newest entry wins because a publish regenerates an entry whole from the ticket's current state, and every duplicate in the file goes, not only those the rename makes, so the result is the same on any store. Otherwise only the id changes: a title or an answer that mentions one is the person's words. Every new id differs from every old one (the map's keys must not clash with the old ids' own), so a file already renamed is not renamed again.

@@ -128,7 +128,7 @@ func TestSkillsPieceWritesBothRootsAndTakesBackOnlyJigs(t *testing.T) {
 	}
 
 	// A skill of the person's own, named like none of jig's, and a stale copy of
-	// one the old install wrote, are told apart.
+	// a jig skill that jig no longer ships, are told apart.
 	writeTestFile(t, filepath.Join(ie.userHome, ".claude", "skills", "mine", "SKILL.md"), "---\nname: mine\n---\n")
 	out, code = runMain(t, ie.env, "", "skills", "--global", "--uninstall")
 	if code != 0 || !strings.Contains(out, "result: removed") {

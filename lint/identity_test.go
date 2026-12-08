@@ -12,7 +12,7 @@ import (
 	"testing"
 )
 
-// The identity the store used to author its own commits with, written as
+// An identity no file may hold, written as
 // the two halves of each literal so this file does not hold it either.
 const (
 	artificialEmail = "jig" + "@invalid"

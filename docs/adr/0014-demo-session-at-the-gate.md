@@ -273,7 +273,7 @@ herdr sessions are not screened), so the field widens only the edit tools.
 Env classes are torn down after the oracles, before the reviewer or the demo
 dispatch (`runGateOracles`), so a demo that needs one cannot bring it up: it
 reports that it cannot record, and the demo is recorded with no media and
-that summary. Keeping an env class up for a demo is a follow-up.
+that summary.
 
 ## Publishing the media
 
@@ -341,7 +341,7 @@ verbatim, the same "jig does not filter model prose" stance "The contract"
 takes for the record. That stance holds for `demo.yaml`, which only the
 store and the operator's own machine ever see; it does not hold once the
 same words reach a pull request body, which the tracker (GitHub) makes
-public. The owner's decision draws that line at the render
+public. The line is drawn at the render
 step rather than the record: before `renderDemoSection` builds the `##
 Demo` section, the summary and each verified file's own caption are checked
 for the literal paths jig itself handed the demo session - `media_dir`, the
@@ -362,9 +362,9 @@ what the render step builds from it for the body is.
 
 "Publishing the media" above renders every media file as a `./demo-<n>.<ext>`
 reference and trusts `gh ... --attach` to rewrite it, reporting one it left
-unrewritten rather than fixing it. A gate finding showed
-that reference form is exactly the one `gh` does not reliably rewrite - a
-bare path - so every published body, images included, carried dead relative
+unrewritten rather than fixing it. That reference form is exactly the
+one `gh` does not reliably rewrite - a bare path - so every published
+body, images included, would carry dead relative
 links beside `gh`'s own appended URLs, never "a reviewer sees them in the
 body" this ADR opens with.
 
@@ -380,7 +380,7 @@ upload URL `gh` appended for that file - a markdown link naming it,
 `[<name>](<url>)`, on its own line, the one record of that upload a
 reference-free attach still leaves behind - and moves it to where the
 bare reference stands, removing the appended line, before publish edits
-the pull request a second time with the fix. This reverses the build-time
+the pull request a second time with the fix. This reverses the earlier
 call that publish never rewrites the pull request a second
 time: guessing which upload URL belongs to which reference is still
 avoided, since the URL is read from `gh`'s own appended record of that

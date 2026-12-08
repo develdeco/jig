@@ -138,8 +138,8 @@ type flowEvent struct {
 //     unattended session is told to publish, the harness pushes, and the
 //     pull request it opened is recorded.
 //  14. jig events tells it all in order.
-//  15. The bookkeeping a publish leaves is there, and nothing of the old
-//     dispatch: no slice.json anywhere, no jig run.
+//  15. The bookkeeping a publish leaves is there, and no slice.json or jig run
+//     anywhere.
 //
 // This is the one chain of the ticket's phases. At each point the ticket
 // passes through (a drafted brief, an approved one, a build under way, a build

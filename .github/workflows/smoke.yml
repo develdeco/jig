@@ -121,7 +121,7 @@ jobs:
           }
 
       # A release that installs and prints its version can still fail at the
-      # first thing a user does with it: v0.1.1 did. Run the hooks test with
+      # first thing a user does with it. Run the hooks test with
       # each installed binary and the real Claude Code CLI, against a
       # scripted model on loopback.
       - name: install the Claude Code CLI

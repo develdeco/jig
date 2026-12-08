@@ -84,15 +84,16 @@ records.
 
 ## Getting started
 
-No release carries this design yet (v0.1.x is the earlier one, which ran its own
-builder sessions), so install from `main`, with Go 1.27.4 or newer:
+The latest release, v0.1.2, predates the commands described here, so install
+from `main`, with Go 1.27.4 or newer:
 
 ```sh
 go install github.com/develdeco/jig/cmd/jig@main
 ```
 
-Once a release has it, the installers need no Go toolchain: they verify the
-release checksum and install to a user directory.
+The installers below install the latest release, which predates these commands;
+they need no Go toolchain, verify the release checksum and install to a user
+directory.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/develdeco/jig/main/scripts/install.sh | sh
@@ -281,7 +282,7 @@ serve, once for each directory you use.
 | on a team repo that should carry jig | `jig attach --tracked` | committed skills, hooks and an `AGENTS.md` line; each teammate needs the jig binary |
 | in several repos under one directory | `jig init` in that directory, `jig attach --members` | one project and one store over every nested repo; a ticket can build in several, with a slice naming its repo (`api/server`), a gate that reviews each and one pull request per repo, each linking the others |
 | in another harness | `jig setup --global --hooks --harness codex,gemini --yes` (`all` for every one) | hook files for that harness |
-| in a cloud session | `jig setup --cloud` | prints the environment setup script and writes nothing; the script installs the latest release, so it works once a release carries this design |
+| in a cloud session | `jig setup --cloud` | prints the environment setup script and writes nothing; the script installs the latest release, which predates these commands |
 | in a harness with no hooks | `jig mcp` | the same commands as MCP tools over stdio |
 | unattended | start the session yourself and claim with `--unattended` | refused claims and Stop for anything left undone |
 | ready to share the project | `jig share` | sets the remotes and pushes the store and the repos |
@@ -372,15 +373,18 @@ that name a local host. See
 - [ARCHITECTURE.md](ARCHITECTURE.md) - the pipeline, store schema, modules and
   the safety model in full.
 - [docs/adr/](docs/adr/) - why each structural decision was made;
-  [ADR 0032](docs/adr/0032-jig-attaches-to-the-harness.md) is the one behind
-  this design, and [ADR 0033](docs/adr/0033-phases-are-asked-for-by-prompt.md)
-  the one behind asking for a phase by prompt.
+  [ADR 0032](docs/adr/0032-jig-attaches-to-the-harness.md) decides that jig
+  attaches to the harness, and [ADR 0033](docs/adr/0033-phases-are-asked-for-by-prompt.md)
+  that a phase is asked for by prompt.
 - [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md) - how to build, test and
   change jig.
 - [skills/](skills/) - the session skills embedded in the binary.
+- [docs/inside-notes/](docs/inside-notes/README.md) - how jig was built, its
+  release status and open work, kept out of the docs above.
 
-## Roadmap
+## Known limitations
 
-Not built yet: `jig watch`, cloud sessions and Remote Control beyond the
-printed setup script, and a live check of any harness but Claude Code. Further out: Jira and Linear
-mirrors and nix packaging.
+- No harness but Claude Code is checked live; hook files for the others are
+  written from their documentation.
+- Cloud sessions get a printed setup script only (`jig setup --cloud`).
+- The mirror is GitHub only.

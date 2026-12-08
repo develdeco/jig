@@ -2,9 +2,9 @@
 
 **Inverted by [ADR 0032](0032-jig-attaches-to-the-harness.md):** the `oracle` line's `seconds` is stamped by `jig verify`, and `jig context` returns it by `LastOracleSeconds`'s rule; `slice.json`'s `oracle_seconds` is gone with `slice.json`.
 
-Builders ran the full suite with their own short timeouts, or pushed it to the background and waited on it, because nothing told them how long it takes. On jig's own repo the suite takes 10 to 15 minutes on the Windows dev machine. ADR 0018 raised the shell's bound and asked builders to test narrowly, and since ADR 0020 jig runs the slice's oracle itself at green. What a builder still lacks is the fact: how long that oracle actually takes. kun's guidance is timeouts as configuration and better context over bolt-on guards.
+Builders ran the full suite with their own short timeouts, or pushed it to the background and waited on it, because nothing told them how long it takes. A full suite can take 10 to 15 minutes on a Windows dev machine. ADR 0018 raised the shell's bound and asked builders to test narrowly, and since ADR 0020 jig runs the slice's oracle itself at green. What a builder still lacks is the fact: how long that oracle actually takes. kun's guidance is timeouts as configuration and better context over bolt-on guards.
 
-The owner chose to measure before enforcing anything: a measured Sonnet builder made 59 shell calls without setting its own timeout or backgrounding one, so no guard on shell calls is added here. The duration ships as context. (The guard came later, when a Sonnet builder on another run backgrounded the full suite and lost its attempt: ADR 0018's amendment turns background shell runs off in headless sessions.)
+Enforcement was measured first: a measured Sonnet builder made 59 shell calls without setting its own timeout or backgrounding one, so no guard on shell calls is added here. The duration ships as context. (A guard follows in ADR 0018's amendment, which turns background shell runs off in headless sessions after a Sonnet builder backgrounded the full suite and lost its attempt.)
 
 ## The rule
 

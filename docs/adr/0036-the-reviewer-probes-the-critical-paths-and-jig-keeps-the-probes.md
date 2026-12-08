@@ -2,15 +2,15 @@
 
 **Superseded in part by [ADR 0067](0067-a-gate-round-reads-the-whole-change-and-runs-a-test-only-to-prove-a-finding.md):** the per-term sweep, the hunk list and the skips are gone: a round reads the whole change against the intent and runs a test only to prove a finding. The probe record stays, as the optional record of such a probe.
 
-**Amended 2026-11-24:** the reach step added on 2026-11-22 (develdeco/jig#530: before probing, every round listed what the change reaches past the code it alters, and read it) was tried and taken out. On the next chart run, five tickets took 6 to 11 rounds, and the rounds after the first found 29 new medium findings, against 6 across the 14 tickets reviewed before it. They were new cases of the ticket's own rule around each fix, not repeats: each fix's reach found another one. The step's own measure was 2 rounds or fewer and no medium from the PR reader after a clean gate, and both went the wrong way. The independent PR reader that reads each pull request once after a clean gate stays; it already reads wide. A reviewer again runs a test only to probe.
+**Amended 2026-11-24:** a reach step (before probing, every round listed what the change reaches past the code it alters, and read it) was tried and taken out. With it, five tickets took 6 to 11 rounds, and the rounds after the first found 29 new medium findings, against 6 across 14 tickets reviewed without it. They were new cases of the ticket's own rule around each fix, not repeats: each fix's reach found another one. The step's own measure was 2 rounds or fewer and no medium from the PR reader after a clean gate, and both went the wrong way. The independent PR reader that reads each pull request once after a clean gate stays; it already reads wide. A reviewer again runs a test only to probe.
 
 **Amended 2026-11-18:** a probe's `command` can be the finding's own `--oracle`: the narrowest command that covers the mutated term is the narrowest that proves its fix.
 
-A gate round after the first reviews the delta since the last reviewed head (`scope: delta`), and `must_review` and `reviewed_paths` prove it read every file the delta changed. Nothing records which behavior a round tested. In jig-demo-shop's PRs #24 and #26 the same fix to `cart.Total` passed every oracle with a test suite that pinned no line total's quantity factor: dropping the factor changed no test result.
+A gate round after the first reviews the delta since the last reviewed head (`scope: delta`), and `must_review` and `reviewed_paths` prove it read every file the delta changed. Nothing records which behavior a round tested. In two pull requests of the demo shop the same fix to `cart.Total` passed every oracle with a test suite that pinned no line total's quantity factor: dropping the factor changed no test result.
 
 - Both round-1 reviewers had `scope: full`, read all of `cart.go`, made one mutation check each (of the rounding term), found that gap and missed this one.
-- Both round-2 reviewers read `cart.go` again and mutated the rounding term again to confirm its fix. #24's went on to the quantity factor and found the gap, so #24 took three rounds. #26's stopped there and went clean, so #26 was published with the gap.
-- #24's round 3 checked seven mutants, one per term of the function, in one script, in 2m05s: the cheapest of the five review rounds (the others took 1m38s to 2m55s).
+- Both round-2 reviewers read `cart.go` again and mutated the rounding term again to confirm its fix. One went on to the quantity factor and found the gap, so that ticket took three rounds. The other stopped there and went clean, so its pull request was published with the gap.
+- A third round checked seven mutants, one per term of the function, in one script, in 2m05s: the cheapest of the five review rounds (the others took 1m38s to 2m55s).
 
 The miss was in what a reviewer probed, not in what it read or in the round's scope: a review of the whole change missed it twice. Which mutations a reviewer makes follows what is salient, usually the open finding. The review skill allowed a mutation check but never asked for one, nothing recorded it, and no round knew what an earlier one had checked.
 
@@ -46,7 +46,7 @@ jig checks shape only: every field non-empty, the outcome one of the two, the fi
 
 ## Where it is said
 
-- `skills/review/SKILL.md` gains a `## Probe` section: the duty, the `unprobed` table as the work list, picking the command by `seconds`, and `jig probe` with `--skip`. Its two lines on tests and edits change to the rule above. The skill is held to 100 lines and 6000 bytes (`lint/skills_test.go`) and is at 5523 bytes, so existing text is shortened to fit.
+- `skills/review/SKILL.md` gains a `## Probe` section: the duty, the `unprobed` table as the work list, picking the command by `seconds`, and `jig probe` with `--skip`. Its two lines on tests and edits change to the rule above. The skill is held to 100 lines and 6000 bytes (`lint/skills_test.go`).
 - `jig review context`'s help line on tests and mutation checks becomes the probe rule, with the `jig probe` command.
 - `reviewPromptTemplate`, which the review eval's launched reviewer reads in place of the skill, says the same. "Do not edit files, commit, or push." becomes "Do not commit or push, and edit a file only to probe it and put it back."; "Review by reading: run no tests." becomes "Review by reading, and run a test only to probe."; and two lines follow the seams line:
 
@@ -60,10 +60,10 @@ jig checks shape only: every field non-empty, the outcome one of the two, the fi
 
 | | Added work |
 | --- | --- |
-| Round 1 | One test run per term in scope, plus a skip for each file of tests or docs. In the demo, 7 terms, about 30 s to 1 min. In a real repo, the terms times the narrowest command's `seconds`; not measured yet. |
+| Round 1 | One test run per term in scope, plus a skip for each file of tests or docs. In the demo, 7 terms, about 30 s to 1 min. In a real repo, the terms times the narrowest command's `seconds`, an estimate. |
 | Later rounds | None when the delta leaves the probed files alone, as a fix slice that only adds a test does, bar a new skip of that test file; otherwise the terms of the files it changed. Reading `probed` and `unprobed`: one line per row. |
 | jig | Per round, one `git diff -U0` per repo and one blob lookup per earlier probe or skip; timing the gate's own oracle runs. |
-| Saved | Each round a gap would otherwise have taken: a fix slice built, the oracles run, a review. About 3.5 minutes in the demo (#24's round-2 verdict to its round-3 clean), 32 to 35 minutes in an earlier measured ticket before ADRs 0017 and 0021. |
+| Saved | Each round a gap would otherwise have taken: a fix slice built, the oracles run, a review. About 3.5 minutes in the demo, 32 to 35 minutes in a measured ticket before ADRs 0017 and 0021. |
 
 Round 1 reports more findings, still bounded by `gate.fix_rounds`, the risk floor (ADR 0015) and the fix slice's size cap. The reviewer's effort per scope (ADR 0023) is unchanged.
 
@@ -72,7 +72,7 @@ Round 1 reports more findings, still bounded by `gate.fix_rounds`, the risk floo
 - A caught probe stays current while its file is unchanged, even when the delta changes the test that caught it. That test is in `must_review`, and a weakened test is a finding by reading.
 - A hunk counts as probed with one current probe in it, so an unprobed term inside a probed hunk shows nowhere; and a skip is the reviewer's judgment, which may be wrong. The review notes show the person both the probes and the skips with their reasons.
 - A probe or skip of an unchanged function outside every hunk counts toward no hunk; it is still listed under `probed`.
-- A repo whose narrowest test command is slow makes round 1 slower; `seconds` shows it before the sweep starts. The first real ticket built after this journals its probes per round, and its reviewer minutes are compared with those of the earlier measured tickets.
+- A repo whose narrowest test command is slow makes round 1 slower; `seconds` shows it before the sweep starts.
 
 ## Test seams
 
@@ -83,18 +83,18 @@ Round 1 reports more findings, still bounded by `gate.fix_rounds`, the risk floo
 - **`ParseReviewResult`,** with `probes` and `skipped` and without them, and their field rules.
 - **The review notes,** through their golden: the probes current at the reviewed head, the unprobed hunks, the skips with their reasons.
 - **The rendered review prompt,** through `TestRenderReviewPromptMatchesDesignGolden`, and the review skill through `lint/skills_test.go`.
-- **The review eval.** A teacher-forced case may carry earlier rounds' probes, which its runner turns into `probed` as `Gate` does; scoring stays on findings. A case rebuilt from the demo joins the corpus: the shop at `1fd962b`, round 1 at `c37e7f5` with gold for both gaps, round 2 at `fbd8f46` handed recorded round 1's one probe. Its live runs are report-only (ADR 0009) and run when the owner asks: about ten reviewer runs, roughly 5M cache-read tokens. The bar: the quantity gap found in round 1 in at least 4 of 5 runs, where both recorded round-1 reviews missed it; found in round 2 in at least 4 of 5; and no fix finding on a control change whose terms are all pinned.
+- **The review eval.** A teacher-forced case may carry earlier rounds' probes, which its runner turns into `probed` as `Gate` does; scoring stays on findings. A case rebuilt from the demo joins the corpus: round 1 with gold for both gaps, round 2 handed recorded round 1's one probe. Its live runs are report-only (ADR 0009). The bar: the quantity gap found in round 1 in at least 4 of 5 runs, where both recorded round-1 reviews missed it; found in round 2 in at least 4 of 5; and no fix finding on a control change whose terms are all pinned.
 
 ## Alternatives rejected
 
 - **Full scope in later rounds, or a last full round.** Both round-1 reviews were full and missed the gap, and each costs a whole review.
-- **One mutation per critical path.** A path has several terms (the demo's two have about seven), and one sample per path picks the freshest term, the one #26's round 2 picked.
-- **Probe only in the round that would go clean.** Fewest probes, but a gap found then costs another round: #26 would have gone like #24, in three rounds.
+- **One mutation per critical path.** A path has several terms (the demo's two have about seven), and one sample per path picks the freshest term, the one a confirming round re-mutates.
+- **Probe only in the round that would go clean.** Fewest probes, but a gap found then costs another round.
 - **A mutation-testing tool as a manifest oracle.** It takes the choice of mutants from the reviewer, but needs a tool and an output contract per language. Worth revisiting if recorded probes turn out too shallow.
-- **Builder probes in the ledger.** Tried and taken out: a builder's mutation runs joined the probe ledger and `jig verify` searched for text the change removed. Both added a step, a record and a check to every run, to answer a miss seen on one ticket. The branch `parked/builder-probes-and-pinned-text` keeps them, to bring back if later runs show the same miss on two or more tickets. The build skill's fix-slice rule then asked the builder to mutate after its last edit, with a survivor blocking the commit. That duty was dropped too: tests at the seams ([ADR 0016](0016-tests-at-agreed-seams.md)) is the only test rule a builder has.
+- **Builder probes in the ledger.** Tried and taken out: a builder's mutation runs joined the probe ledger and `jig verify` searched for text the change removed. Both added a step, a record and a check to every run, to answer a miss seen on one ticket. The build skill's fix-slice rule then asked the builder to mutate after its last edit, with a survivor blocking the commit. That duty was dropped too: tests at the seams ([ADR 0016](0016-tests-at-agreed-seams.md)) is the only test rule a builder has.
 
 ## Consequences
 
 - Amends ADR 0016's reviewer contract: a clean verdict carries a probe of each term in scope. Amends ADR 0017's "run no tests": a probe's test is the one exception.
 - `CONTEXT.md` gains *probe*, *skip* and *unprobed hunk*, and `ARCHITECTURE.md`'s store schema shows `probes` and `skipped` in `findings.yaml`.
-- A finding a later round raises in code an earlier round reviewed and left unchanged is an escape of that round. Recording escapes, to tune the reviewer's effort per scope (ADR 0023) and to grow the review eval's corpus from real misses, is left to its own ADR.
+- A finding a later round raises in code an earlier round reviewed and left unchanged is an escape of that round.

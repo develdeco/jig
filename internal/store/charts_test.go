@@ -273,7 +273,7 @@ func TestWriteChartMergesBlockedByItemByItem(t *testing.T) {
 		t.Fatalf("note: also keep me did not stay attached to the #2 item's new ref #3:\n%s", content)
 	}
 
-	// Order on disk: #1, then #3 (formerly #2), then the freshly appended
+	// Order on disk: #1, then #3 (the entry that was #2 before the insert), then the freshly appended
 	// #4 - never #4 or #3 ahead of #1, and never a comment collapsed onto
 	// the wrong item.
 	ref4Line := refLine("#4")
@@ -647,8 +647,8 @@ func TestWriteChartFillsEmptyTitleKey(t *testing.T) {
 // TestWriteChartStampingIDKeepsOtherScalarsAsWritten covers a write that only
 // sets one entry's id: it must not restyle anything else in the file,
 // including a sibling entry's quoted title and a blocked_by ref's quotes -
-// setScalarValue's blanket Style reset used to strip exactly that, and for
-// a quoted "null"-ish title turned it into an actual null. The golden below
+// a blanket Style reset in setScalarValue would strip exactly that, and
+// turn a quoted "null"-ish title into an actual null. The golden below
 // reindents from the fixture's two spaces to four; that is yaml.Marshal's
 // own normalization on any write, not part of what this test asserts -
 // what matters, and what the byte-for-byte comparison is really pinning, is

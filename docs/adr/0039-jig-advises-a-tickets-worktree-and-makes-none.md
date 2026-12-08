@@ -38,7 +38,7 @@ A row in a clone the harness's worktree does not reach (another repo than the se
 - **Worktrees in jig's pool or inside the clone.** Pool leases are clones and detached verification worktrees that jig returns warm; none holds a branch, and a session's checkout is not a lease. Inside the clone, a worktree shows up in the clone's status and in every recursive search of it.
 - **jig writing the permission settings.** What a harness may run is the person's to allow, and it differs by harness. The skill asks, and jig sets nothing.
 - **A forced remove.** `--force` discards changes the person has not looked at. Git's refusal is the check, and the skill says to commit or discard first.
-- **Listing worktrees in process.** The git program answers, once for each clone while the ticket's branch exists. Reading git's worktree records in process is a follow-up if the git budget asks for it.
+- **Listing worktrees in process.** The git program answers, once for each clone while the ticket's branch exists.
 
 ## Consequences
 

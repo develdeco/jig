@@ -391,7 +391,6 @@ file. The journal still records what the builder reported.
 
 ## Amendment: publish no longer commits retrieval notes
 
-The retrieval notes were a per-ticket file kept in the repository so a later session could skip a search. Publish now commits nothing on the branch: the memorize commit above
-no longer exists, the notes' directory is removed from the repository, and
-origin's branch is exactly the reviewed head. The rest of this ADR (a ticket
+Publish commits nothing on the branch: the memorize commit above
+does not exist, and origin's branch is exactly the reviewed head. The rest of this ADR (a ticket
 branch is recorded, and jig's other commits on an adopted branch) stands.

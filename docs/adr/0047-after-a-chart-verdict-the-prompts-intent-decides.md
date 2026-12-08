@@ -2,7 +2,7 @@
 
 [ADR 0037](0037-a-chart-is-run-from-the-main-session.md) ended a start-to-finish run at a chart verdict and, attended, had the session ask whether to take the chart's tickets on; with "go with your recommendations", or unattended, it only reported. [ADR 0035](0035-start-to-finish-and-recommendations-are-separate.md) keeps the person's moments theirs and makes the session's reading of the prompt the rule, never a list of phrases.
 
-The owner clarified (2026-11-05) that the question was asked too often and too uniformly. A prompt that asks for no phase past the brief does not want a launch, so asking is noise. A prompt that fully hands the work over, with the recommendations and the whole session to the end, is stopped by the question and by the "allow what the builds run" question, since nobody is there to answer them.
+The question was asked too often and too uniformly. A prompt that asks for no phase past the brief does not want a launch, so asking is noise. A prompt that fully hands the work over, with the recommendations and the whole session to the end, is stopped by the question and by the "allow what the builds run" question, since nobody is there to answer them.
 
 ## Decision
 

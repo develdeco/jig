@@ -20,4 +20,4 @@ A ticket's pull request merged by someone's hand, outside jig, and jig learned o
 
 ## Consequences
 
-A chart run does not merge, and the chart skill's last rule becomes "merge a pull request only at the person's word". The merge is one more thing a session does for a person, with the order and the commands from jig. Whether a repo is squash, merge or rebase is read from the host, so a project needs no setting for it. What the mirror shows of a landing, and the order across issues, are later entries.
+A chart run does not merge, and the chart skill's last rule becomes "merge a pull request only at the person's word". The merge is one more thing a session does for a person, with the order and the commands from jig. Whether a repo is squash, merge or rebase is read from the host, so a project needs no setting for it.

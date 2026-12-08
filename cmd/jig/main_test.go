@@ -407,8 +407,7 @@ func TestRenderStatusStalledHintFromGate(t *testing.T) {
 
 // TestRenderStatusEnvBlocked checks the state: line's third precedence tier:
 // a ticket with no needs-input or stalled slice but at least one env-blocked
-// slice reports "env-blocked", the old combined "paused" value's other half
-// now that parked means needs-input specifically.
+// slice reports "env-blocked"; parked means needs-input specifically.
 func TestRenderStatusEnvBlocked(t *testing.T) {
 	t.Parallel()
 	fx := newFixture(t, fixture.Opts{})

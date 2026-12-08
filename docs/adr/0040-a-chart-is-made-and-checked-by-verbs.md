@@ -23,7 +23,7 @@
 ## Rejected alternatives
 
 - **A `jig graduate --check`.** It would tie the check of a chart to the verb that mints, and `jig validate` is already where a person asks whether what they wrote is right. A chart's check is the same verb as a ticket's, told apart by the word.
-- **A `jig chart` family that renames `graduate`** (`jig chart graduate`, `jig chart validate`, and more subcommands). The owner dropped it: the verbs people already use keep their names, and `jig chart new` is the one that was missing.
+- **A `jig chart` family that renames `graduate`** (`jig chart graduate`, `jig chart validate`, and more subcommands). The verbs people already use keep their names, and `jig chart new` is the one that was missing.
 - **A skeleton with placeholder prose.** `jig recall` and the mirror read a paragraph under a heading as an item or as the issue's body, so a line saying "describe the destination here" would be shown as content. The sections are empty.
 - **jig writing the map again on later commands.** jig would then own text people and sessions edit, with the conflicts that brings. It writes the skeleton once.
 - **A mixed-case chart name.** It would be two folders on a case-sensitive volume and one on another.

@@ -6,13 +6,11 @@
 // reverse: internal/store offers the checkpoint hook (Store.AfterCheckpoint)
 // this package's Sync is meant to be wired into.
 //
-// This slice ("tracer") is narrow by design: it creates the issue for a
-// ticket or chart that has none yet, with its title and footer, and writes
-// the record the bridge used to keep. Updating an existing issue, the board,
-// links and drift are later slices' own work. The "safety" slice scans a
-// title and body for every ticket or chart Sync is about to create a new
-// issue for, before writing it, when the issue repo is public: a hit skips
-// that one ticket or chart.
+// Sync creates the issue for a ticket or chart that has none, with its title
+// and footer, and writes the record. Before creating an issue in a public
+// issue repo it scans the title and body, and a hit skips that ticket or
+// chart. Updating an existing issue, the board, links and drift are in
+// update.go, board.go, links.go and the files beside them.
 package mirror
 
 import (
@@ -43,8 +41,7 @@ import (
 // run to completion instead.
 const syncTimeout = 2 * time.Minute
 
-// Deps bundles what Sync needs beyond the store and project config, per
-// #84: a test hands its own Client (and need touch no network), production
+// Deps bundles what Sync needs beyond the store and project config: a test hands its own Client (and need touch no network), production
 // leaves it nil to build the real one against api.github.com with the
 // token `gh auth token` prints.
 type Deps struct {
@@ -553,7 +550,7 @@ func closeDuplicateIssue(ctx context.Context, client github.Client, issue github
 }
 
 // client returns d.Client, or the real GitHub client built against
-// api.github.com with the token `gh auth token` prints, per #84 (no
+// api.github.com with the token `gh auth token` prints (no
 // environment variable redirects either).
 func (d Deps) client() (github.Client, error) {
 	if d.Client != nil {

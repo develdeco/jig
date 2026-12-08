@@ -8,7 +8,7 @@
 
 **What goes.** `internal/slot`, `internal/need` and `internal/machine`; the queue directory helper; the `slot-wait` and `slot-taken` journal events and the oracle line's `shared` field; the `waiting` section of `jig here` and `jig status` and its JSON field; the TUI's labels for the slot lines; the marker's `slots:` and the manifest's `heavy:`; and the measured-need record under `<jig home>/needs/`.
 
-**What stays.** Each witnessed run's `oracle` and `final-oracle` line keeps the CPU time, peak memory and basis of its process tree (`cpu_ms`, `peak_bytes`, `peak_basis`), written under the rules it had, and `jig status`'s last runs and `jig here` show them in words. It costs nothing to keep, is the one honest account of what a run used, and is the first input of workload metrics, which are parked.
+**What stays.** Each witnessed run's `oracle` and `final-oracle` line keeps the CPU time, peak memory and basis of its process tree (`cpu_ms`, `peak_bytes`, `peak_basis`), written under the rules it had, and `jig status`'s last runs and `jig here` show them in words. It costs nothing to keep and is the one honest account of what a run used.
 
 **Old files still load.** A manifest with `heavy:` and a marker with `slots:` of any value, one that was invalid included, load as if the key were absent: both parsers ignore keys they do not know. An older journal's `slot-wait` and `slot-taken` lines and `shared` field are read and shown as any event the reader has no special case for. A leftover `slot-queue/` or `needs/` directory under a jig home is not read or removed.
 
@@ -16,6 +16,5 @@
 
 - A run never waits for another. Two whole suites can run at once on one machine and, if the machine is too small, run slow; whoever starts them owns that choice.
 - A project's `heavy:` and `slots:` lines do nothing and can be deleted.
-- Workload metrics, a future slot or any advice on machine load are separate work, not started here.
 
 This supersedes ADR 0051.

@@ -135,8 +135,7 @@ An id gaining a key (above) only matters once a ticket can actually move to
 a keyed one without losing the id it was minted, found, or talked about
 under before. `ticket.yaml` gains `aliases:`, a list of a ticket's earlier
 ids, kept unchanged by every rewrite of the record the same way every other
-field is; no command in this ticket renames a ticket or writes a real one -
-only a test does, standing in for the migration that will.
+field is; `jig store migrate` (ADR 0031) writes them when it renames a ticket.
 
 This ADR's claim guarantee - an id, once claimed, names exactly one ticket
 - would otherwise break the moment an alias exists: an id or alias that two

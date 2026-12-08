@@ -2,7 +2,7 @@
 
 [ADR 0033](0033-phases-are-asked-for-by-prompt.md) let a prompt name several phases for an automatic run (decision 37) and let it hand over the person's two moments (decision 38): "go with your recommendations" handed over the brief's approval, and a prompt that ended at the pull request, or said "and publish it", handed over the publish approval. The README's recording read "Take SHOP-1 from brief to PR ... go with your recommendations, then build it, review it and publish it", so the one run showed both at once, and a prompt that only named the phases already gave the publish away.
 
-The owner's rule (2026-10-27): running from start to finish means the main session goes on to each next phase without waiting for a prompt to start it; it does not mean the session decides for the person. The questions are still asked, and in the recording it looks like the person answering them. Going with recommendations is a separate thing the prompt has to say. A run can be start-to-finish, go with recommendations, or both, and only both runs with nobody to ask.
+Running from start to finish means the main session goes on to each next phase without waiting for a prompt to start it; it does not mean the session decides for the person. The questions are still asked, and in the recording it looks like the person answering them. Going with recommendations is a separate thing the prompt has to say. A run can be start-to-finish, go with recommendations, or both, and only both runs with nobody to ask.
 
 ## Decision
 

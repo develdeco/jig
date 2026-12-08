@@ -840,7 +840,7 @@ func TestDisambiguateFixSliceIDsBreaksTies(t *testing.T) {
 // review finding that disambiguation seeded its used-id set from the
 // batch only, never from the ticket's existing slices.yaml: a batch id
 // that collides with an id already on the ticket (hand-written, or
-// carried in from a chart) used to go through unchanged and would fail
+// carried in from a chart) must be renumbered, not passed through to fail
 // AppendSlices with SLICE_ID_DUPLICATE mid-batch, leaving the round
 // half-applied - some slices already appended, the rest rejected, after
 // this round's own findings.yaml (with the human's triage decisions) was

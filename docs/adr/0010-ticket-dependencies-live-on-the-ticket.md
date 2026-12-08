@@ -1,6 +1,6 @@
 # Ticket dependencies live on the ticket, not the chart
 
-**Amended by the phases build**: a `merged` blocker holds its dependents until its work has merged, because publishing says the pull request exists, not that it landed. It is judged per repo from its recorded pull request (merged is final) or, when the host cannot say, from the blocker's branch tip being an ancestor of `origin/<target>` in the mapped clone; the rule is positive evidence only, so a squash or a rebase stays blocked until its pull request is recorded, a ticket that has not published is never met, and an unreadable pull request with no ancestry is not met. The host's answers are cached on the machine, never in the store. A `stacked` child is told, as advice computed on read, to start from the parent's branch in each repo the two share, to restack when the parent's branch moves past it, and to retarget when the parent merges; the restack note asks for `git merge <parent branch>`, and jig never rebases or merges. The two kinds and the clean-gate rule below stand.
+**Amended**: a `merged` blocker holds its dependents until its work has merged, because publishing says the pull request exists, not that it landed. It is judged per repo from its recorded pull request (merged is final) or, when the host cannot say, from the blocker's branch tip being an ancestor of `origin/<target>` in the mapped clone; the rule is positive evidence only, so a squash or a rebase stays blocked until its pull request is recorded, a ticket that has not published is never met, and an unreadable pull request with no ancestry is not met. The host's answers are cached on the machine, never in the store. A `stacked` child is told, as advice computed on read, to start from the parent's branch in each repo the two share, to restack when the parent's branch moves past it, and to retarget when the parent merges; the restack note asks for `git merge <parent branch>`, and jig never rebases or merges. The two kinds and the clean-gate rule below stand.
 
 A dependency between tickets is recorded once, in the blocked ticket's own
 `<ticket>/ticket.yaml`, never in the chart that happened to create it. The
@@ -42,11 +42,9 @@ about the diff, not a claim that the diff will still apply cleanly as a
 base for another branch. `jig gate`'s clean verdict is the one signal that
 already means "the oracles pass and the reviewer found nothing outstanding
 on this exact commit," which is the actual precondition a stacked child
-needs from its parent. Enforcing this is out of scope for this ticket -
-today nothing stops a stacked child from starting early - but the
-dependency's own kind is defined now so that the later enforcement has
-one clear rule to implement rather than inventing one against whatever
-trackers happen to expose by then.
+needs from its parent. `jig claim` checks it (`CLAIM_STACKED_PARENT_NOT_CLEAN`: refused unattended, a warning attended; ADR 0032), so the dependency's own kind
+carries one clear rule rather than one invented against whatever
+trackers happen to expose.
 
 A chart hands over to tickets through exactly one door: `tickets.yaml` and
 `jig graduate`. Graduate creates only the entries that have no id yet, in

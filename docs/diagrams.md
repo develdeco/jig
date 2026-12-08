@@ -3,8 +3,7 @@
 Five pictures of jig, for people who want the shape before the prose.
 [CONTEXT.md](../CONTEXT.md) and [ARCHITECTURE.md](../ARCHITECTURE.md) stay
 the authority: when a diagram and the prose disagree, the prose is right and
-the diagram is stale. Each diagram was drawn from the code at `cc02c78` and
-checked again at `2691036`.
+the diagram is stale.
 
 Each also has an [interactive version](https://develdeco.github.io/jig/)
 where every element links to the code it was drawn from. The Mermaid here is

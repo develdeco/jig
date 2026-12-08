@@ -340,7 +340,7 @@ func TestTicketNewRunsItsOwnCheckpointSync(t *testing.T) {
 // one whose title trips the built-in email pattern (skipped, since the issue
 // repo is public), and the one sync a checkpoint runs must report both through
 // the writer the resolving command handed resolveStore - not swallow the
-// report, as the hook did before this slice.
+// report.
 func TestCheckpointSyncReportsDriftAndSkippedThroughTheCommandsOutput(t *testing.T) {
 	t.Parallel()
 	e := testEnv(t.TempDir())

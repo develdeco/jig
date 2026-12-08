@@ -146,11 +146,10 @@ jobs:
       # A function only tests reach is test support, and lives where only tests
       # import it: deadcode lists every function of the jig binary that no path
       # from main reaches, and any line it prints, or a failure of deadcode
-      # itself, fails the step. There is no exception list. The list was first
-      # measured with deadcode@v0.39.0 ./cmd/jig, which panics building the
-      # standard library for linux with this Go (go.mod's, 1.27.4); v0.50.0 is
-      # the oldest release measured to run clean on it, and prints the same list
-      # on linux, darwin and windows. lint.TestDeadcodeStepFailsOnAnyLine pins
+      # itself, fails the step. There is no exception list. deadcode v0.50.0 is pinned: v0.39.0
+      # panics building the standard library for linux with this Go
+      # (go.mod's, 1.27.4), v0.50.0 is the oldest release measured to run clean, and it prints the same list on linux, darwin and
+      # windows. lint.TestDeadcodeStepFailsOnAnyLine pins
       # the run line below and runs this script.
       - name: deadcode
         if: runner.os == 'Linux'
@@ -186,10 +185,7 @@ jobs:
       # below); every other leg tests every package. lint/workflow_test.go
       # checks that a job tests each skipped package on the same OS.
       # go test starts packages in the order it is given them, a few at a
-      # time, and go list orders them by import path. Putting the
-      # longest-running package first once saved the Windows step 10%, but
-      # that package, verifydeliver, is the one that leg now skips, and the
-      # other legs end in about 200 s and 400 s, far under Windows. The step
+      # time, and go list orders them by import path. The step
       # fails when go list does (bash runs it with -e), when the skipped
       # package is not named exactly once (a renamed package would be tested
       # by no job), and when no package is left. A docs-only pull request
@@ -242,7 +238,7 @@ jobs:
       # its tests open or stat, and go test checks that log path by path
       # after the binary exits, for a result no run here reuses (setup-go
       # saves its cache once per go.sum, and no Windows run on main reused
-      # one). That check was 110-210 s of windows-verifydeliver's step.
+      # one).
       - name: go test
         env:
           GITBUDGET_DIR: ${{ runner.os == 'Linux' && format('{0}/gitcount', runner.temp) || '' }}
@@ -283,12 +279,9 @@ jobs:
           key: gitbudget-main-${{ github.sha }}
 
   # The package the test job's Windows leg skips, on a Windows runner of its
-  # own. It is one of the leg's two longest (843 s, beside cmd/jig's 852 s,
-  # in a step of 1,050-1,110 s) and the floor once the in-flight diets of
-  # cmd/jig and e2e land; until then cmd/jig bounds the
-  # step and the saving does not show. A package alone on the runner runs
-  # faster than inside a shared step (gitx: 61 s alone, 149 s in the full
-  # step). It runs when the test job's Windows leg does. Main's ruleset does
+  # own. It is one of the Windows leg's longest packages, and a package alone
+  # on a runner runs faster than inside a shared step. It runs when the test
+  # job's Windows leg does. Main's ruleset does
   # not require this check by name: ci ok needs it, as it needs every job
   # that runs on pull requests.
   windows-verifydeliver:

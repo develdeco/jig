@@ -22,7 +22,7 @@ Amends [ADR 0005](0005-tracker-is-a-projection.md): a tracker item may be read a
 
 ## The skills carry the item
 
-The intake skill reads an item with `jig next <n>` (the bare number, since an unquoted `#` starts a comment) and mints nothing before the verdict. An item is one need, so one issue and one chart, made by the verdict's step `jig chart new <name> --item <n>` for a brief verdict and a chart verdict alike. The steps live in jig's help lines, so each skill gained a clause and none repeats them; intake's core moved one paragraph to its needs reference to keep its size cap.
+The intake skill reads an item with `jig next <n>` (the bare number, since an unquoted `#` starts a comment) and mints nothing before the verdict. An item is one need, so one issue and one chart, made by the verdict's step `jig chart new <name> --item <n>` for a brief verdict and a chart verdict alike. The steps live in jig's help lines, so a skill carries a clause and repeats none of them.
 
 Rejected: a question at the verdict about what the item is to the chart, since there is one case; the skill running `gh`, since jig reads the item; listing the bind commands in the skill, since they duplicate the help lines; raising the 6000-byte cap.
 

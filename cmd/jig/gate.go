@@ -324,10 +324,9 @@ func printGateReport(stdout io.Writer, st *store.Store, ticket string, report ve
 	// A reviewer round prints these tables whether or not they hold
 	// anything, so an empty findings table still says "this round found
 	// nothing". Any other round prints one only when it holds something.
-	// Scope alone used to gate all three, and a scripted round never sets
-	// it: a round that exits 2 over an outstanding ask told the reader to
-	// "decide the listed asks" and listed none, while `jig status` and the
-	// stored round both named it.
+	// Scope alone does not gate all three: a scripted round never sets it,
+	// and a round that exits 2 over an outstanding ask must still list the
+	// asks, as `jig status` and the stored round do.
 	//
 	// Findings are always shown sorted by risk, high first, each with its
 	// rationale - report.Findings and .NeedsHuman already come sorted that

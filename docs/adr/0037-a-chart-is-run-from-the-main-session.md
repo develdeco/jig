@@ -2,7 +2,7 @@
 
 [ADR 0033](0033-phases-are-asked-for-by-prompt.md) made a ticket's phases something the person asks for by prompt, and [ADR 0035](0035-start-to-finish-and-recommendations-are-separate.md) kept the person's moments theirs in a run. Both are about one ticket. Work that spans tickets was a chart, and the chart had no run: intake could write one and `jig graduate` could mint its tickets, and from there a person asked for each ticket by hand.
 
-The owner walked a harness session beside `jig tui` through the whole flow in a mockup session (2026-10-29, six frames) and approved its shape. It showed four gaps in what jig did that day. Intake minted a ticket before it knew whether the work was one ticket, so a chart verdict left an empty ticket behind that `jig next` listed as `new`. A prompt like "Take it from brief to PR" that turned out to be a chart of four tickets had no rule: the session could stop silently or quietly start four tickets the prompt never named. Nothing told a session where a chart stood, so the tickets behind a `merged` dependency could not be told from the ones ready now. And the hooks saw a session and its subagents as one: a build subagent's `--unattended` claim held the main session at its Stop, a subagent's stop was never seen at all, and a note told once to "the session" reached whichever agent ran the next tool call, so the main session that relayed an answer was told its own relay.
+Walking a harness session beside `jig tui` through the whole flow showed four gaps. Intake minted a ticket before it knew whether the work was one ticket, so a chart verdict left an empty ticket behind that `jig next` listed as `new`. A prompt like "Take it from brief to PR" that turned out to be a chart of four tickets had no rule: the session could stop silently or quietly start four tickets the prompt never named. Nothing told a session where a chart stood, so the tickets behind a `merged` dependency could not be told from the ones ready now. And the hooks saw a session and its subagents as one: a build subagent's `--unattended` claim held the main session at its Stop, a subagent's stop was never seen at all, and a note told once to "the session" reached whichever agent ran the next tool call, so the main session that relayed an answer was told its own relay.
 
 ## Decision
 
@@ -36,7 +36,7 @@ The owner walked a harness session beside `jig tui` through the whole flow in a 
 
 ## Amendment: a screen that waits on a merge is read again on a timer
 
-The chart screen was read again on open, on `r`, and after the screen had been quiet since an event of one of the chart's tickets. A merge on the host writes no line to any journal, so a chart that ended at a pull request showed "waits for a merge" until a person pressed `r` or something happened to one of its tickets. The owner decided that a screen that waits on a merge is read again on a timer, every two minutes.
+The chart screen was read again on open, on `r`, and after the screen had been quiet since an event of one of the chart's tickets. A merge on the host writes no line to any journal, so a chart that ended at a pull request showed "waits for a merge" until a person pressed `r` or something happened to one of its tickets. A screen that waits on a merge is read again on a timer, every two minutes.
 
 - **The rule.** A screen waits on a merge when it shows a wait that only the host can end. The TUI reads that screen again every `Config.MergeEvery`, and a screen that waits on nothing is not read on the timer.
 - **Which screens wait.** The chart screen waits when the last read that printed a chart listed at least one entry in `ends`, the tickets the run stops at, each behind a merge. A read that printed no chart leaves that as it was, so one blank read does not stop the timer. A ticket's screens (ticket, brief, build, review, publish, slice) wait when the ticket is published with a pull request on record and is not closed. The project's list waits on nothing, an unpublished ticket waits on nothing, and a closed ticket waits on nothing.
@@ -58,7 +58,7 @@ Consequences:
 
 ## Amendment: the chart screen's activity includes the chart's store history
 
-A chart has no journal, so the chart screen's Activity panel showed its tickets' lines and nothing else. A map edit or a graduation leaves no ticket line: a chart whose map was just edited, or that was just graduated, read "nothing yet". The store is a git repo, and the commits that touched `charts/<name>/` are the chart's own history. The owner decided the chart screen shows them as part of its activity.
+A chart has no journal, so the chart screen's Activity panel showed its tickets' lines and nothing else. A map edit or a graduation leaves no ticket line: a chart whose map was just edited, or that was just graduated, read "nothing yet". The store is a git repo, and the commits that touched `charts/<name>/` are the chart's own history. The chart screen shows them as part of its activity.
 
 - **The history.** `jig next <chart> --json` gains a `history` key: the commits of the store's `HEAD` that changed anything under `charts/<name>/`, as git's path-limited log gives them, newest first, each as `{sha, time, subject}` with the committer time in UTC. It is the 20 newest (`chartHistoryLimit`), always present, and `[]` when it cannot be read (the store is not a git repository, it has no commit, git fails): a problem is a row, never a reason to hide the chart. Only `--json` reads it. The text of `jig next` and `jig status` is the session's, which has no use for it, and starts no extra git process.
 - **One git call.** `gitx.PathLog` runs one `git log` with the paths taken literally. Path-limited history with git's merge simplification is what the git program computes, and `internal/gitx/read.go` keeps history walks on it. `Store.ChartHistory` asks it for the chart's folder, which `Store.ChartRelDir` names in one place beside `ChartFile`.
@@ -77,9 +77,9 @@ Consequences:
 - The Activity shows the time of day of an old commit, as it does for a ticket's line, with no date.
 - `CONTEXT.md` (*Chart history*), `ARCHITECTURE.md` (the chart paragraph and the `internal/gitx/`, `internal/store/` and `internal/tui/` rows) say the same.
 
-## Amendment: the chart screen details the ticket under the cursor (2026-11-02)
+## Amendment: the chart screen details the ticket under the cursor
 
-The chart screen drew the same Run and Activity panels whichever ticket the cursor stood on. A run builds each ticket with a subagent of its own, so the person asked who holds a slice, which agent claimed it, how far it has come and whether that agent was held at its stop, and had to open the ticket to see. The owner decided the chart screen details the ticket under the cursor from what the ticket screens already read. What the owner left open was taken at the recommended answer (2026-11-02, proceed with the plan).
+The chart screen drew the same Run and Activity panels whichever ticket the cursor stood on. A run builds each ticket with a subagent of its own, so the person asked who holds a slice, which agent claimed it, how far it has come and whether that agent was held at its stop, and had to open the ticket to see. The chart screen details the ticket under the cursor from what the ticket screens already read.
 
 - **The panel.** A Detail panel sits between the Tickets and the Run panels, and its top edge ends with the id of the ticket under the cursor. It is drawn whenever the chart has a ticket row, and not for a chart of fog entries only. Its rows are the Run panel's rows (label, text, weight), never rows the cursor can stand on, so what the cursor's index means does not change. It has four rows at most (`detailMax`).
 - **No new read.** The data is the stream and `jig status <T>`, which the ticket screens read. There is no new verb, no new field in any JSON and no new read. Moving the cursor draws the panel again and runs nothing.
@@ -102,22 +102,21 @@ Consequences:
 - A harness with no hooks shows the holder and never the agent, and a hold only the hooks write is never shown.
 - `CONTEXT.md` (*Chart detail*), `ARCHITECTURE.md` (the `jig tui` paragraph and the `internal/tui/` row) and the README say the same.
 
-## Amendment: a subagent drafts each brief and publishes each ticket (2026-11-03)
+## Amendment: a subagent drafts each brief and publishes each ticket
 
-A chart run kept the briefs and the publish work in the main session. The main session ran out of context once, in the publish work (rendering bodies, picking demos, keeping each pull request within the CI budgets), not while briefing, and it had spent a share of its context on seven briefs. The owner decided the `chart` skill hands both to subagents. What the owner left open was taken at the recommended answer (2026-11-03, take them, continue).
+A chart run kept the briefs and the publish work in the main session. A main session that briefs and publishes every ticket of a chart spends its context on both (seven briefs, then rendering bodies, picking demos and keeping each pull request within the CI budgets), so the `chart` skill hands both to subagents.
 
 - **A drafter per ticket.** The main session starts one subagent per ticket (Agent tool, `model: sonnet`, in the background) that drafts `brief.md` and `slices.yaml` with the intake skill, takes the recommended answer for every question the ticket leaves open and marks it, checks the files with `jig validate <T> --check` until it prints `valid: yes`, and hands back its questions with their defaults. Meanwhile the main session asks the person one numbered round across the tickets, records the answers, sends a changed answer to its drafter (SendMessage) to redraft, confirms once and runs `jig validate <T>` for each. The person's moments stay theirs (ADR 0035).
 - **A publisher per ticket.** After the one yes for the group (a prompt to go with recommendations needs none) the main session starts one subagent per ticket that follows `jig skill publish`: it renders the body, picks the demo, keeps the pull request within the budgets CI asks, opens it, records it and hands back the url. It asks the person nothing: a question it cannot settle ends its turn with the question and its default. The main session keeps the waves, the questions, the approvals and the removal of the worktrees, one at a time.
 
 Rejected alternatives:
 
-- **The drafting stays in the main session.** It spent its context on seven briefs, and the questions wait on the drafts.
+- **The drafting stays in the main session.** Briefing every ticket in the main session spends its context, and the questions wait on the drafts.
 - **One subagent for all the briefs.** It cannot take a changed answer for one ticket without redrafting the rest.
 - **The publish in the build subagent.** It is held at its stop and has no round to publish in.
 
 Consequences:
 
 - The main session keeps the run: the waves, the questions and the approvals. Drafters and publishers are Sonnet subagents with no approval of their own.
-- The skill text grew by at most 150 net bytes, inside the budget the chart skill shares with ADRs 0044 and 0045 (6000 bytes and 100 lines).
 - A publisher's `gh` and push may meet a permission prompt the one yes for the builds does not cover: the group's yes is the place to say it.
 - `CONTEXT.md` (*Chart run*), `ARCHITECTURE.md` (the Phases paragraph) say the same.

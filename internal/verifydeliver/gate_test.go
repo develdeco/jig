@@ -577,8 +577,8 @@ func TestGateRefusesAnIntentMDItCannotBind(t *testing.T) {
 //   - a slice left "stalled" (not merely "queued") also blocks gate without
 //     --early: any non-green state is an incomplete delivery;
 //   - a queued fix slice (FromGate != 0, appended by an earlier round) also
-//     blocks a later gate round: it used to be exempted from the frontier
-//     check entirely.
+//     blocks a later gate round: it is not exempt from the frontier
+//     check.
 //
 // Gate over slices that are all queued, with --early, is the round of
 // TestGateRefusalsLeaveNoTrace's last step and of every adoption test, which is
@@ -826,9 +826,9 @@ func renameOracle(t *testing.T, buildDir, branch, from, to string) {
 // test covered: a source with nothing to review for this round, while the
 // cumulative fold still holds an undecided ask.
 //
-// The round used to be declared clean without consulting the fold at all.
-// `jig publish` gates on that verdict, so the ticket squashed, pushed and
-// opened its PR with the question never answered - while `jig status`,
+// A round declared clean without consulting the fold at all would let
+// `jig publish`, which gates on that verdict, squash, push and
+// open the PR with the question never answered - while `jig status`,
 // which reads the fold, listed it as outstanding the whole time. Whether
 // a source happened to script a round says nothing about what earlier
 // rounds left behind.
