@@ -39,6 +39,13 @@ records and advises, and the session does the work.
   did with it; the release smoke workflow (`.github/workflows/smoke.yml`) exists
   for that reason.
 - Visibility: the repository is public.
+- Demo recording: the README video shows one Claude Code session (Sonnet 5)
+  beside `jig tui` on the demo shop, with Opus 5 reviewer subagents. The video
+  runs at three times its speed with the waits cut, and stops briefly on each of
+  the session's questions and on each sub-step as it starts and ends. The
+  person answered the session's two questions with the answers it recommended
+  and allowed the shell commands Claude Code asked about; the frames of three,
+  which showed a home folder, are cut. The session took 11m 29s.
 - CI: Linux, macOS and Windows legs; a docs-only pull request runs `./lint`.
   Windows is the slowest leg. Undated figures removed from `ci.yml` comments:
   verifydeliver 843 s beside cmd/jig's 852 s in a 1,050-1,110 s step; gitx 61 s
@@ -203,6 +210,7 @@ Every entry was moved on 2026-12-08, when these notes were made.
 - 2026-12-08, open work, replaced by Known limitations: "## Roadmap
 
 Not built yet: `jig watch`, cloud sessions and Remote Control beyond the printed setup script, and a live check of any harness but Claude Code. Further out: Jira and Linear mirrors and nix packaging."
+- 2026-12-08, demo production notes, rewritten as a "Demo:" description: "On the left, one Claude Code session (Sonnet 5) works on a small shop project; on the right, `jig tui` opens the ticket as soon as the session creates it and follows it from its brief to its pull request. The video runs at three times its speed with the waits cut, and stops briefly on each of the session's questions and on each sub-step as it starts and ends. The person typed one prompt that names no ticket, answered the session's two questions with the answers it recommended, and allowed the shell commands Claude Code asked about (the frames of three, which showed a home folder, are cut); the session took 11m 29s:"
 ### CONTEXT.md
 - 2026-12-08, change history: "no `kind` reads as a task, so every ticket recorded before the field is one."
 - 2026-12-08, change history: "it has a brief, slices and a pull request, as every ticket had before kinds."
