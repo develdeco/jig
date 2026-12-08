@@ -46,7 +46,7 @@ Everything a door does is a subcommand of the one binary (ADR 0002), a command, 
 
 ## What is deliberately not here
 
-- `jig run`, `jig solve` and `jig _screen`, the frontier package, the herdr backend, the `router` and `fleet-liaison` skills, the staircase and efforts for builders, and the three sessions jig launched. The reviewer evaluation (ADR 0009) still launches reviewers on `internal/session`, and the binary links none of that code (`lint TestCLIDoesNotLinkSession`).
+- `jig run`, `jig solve` and `jig _screen`, the frontier package, the herdr backend, the `router` and `fleet-liaison` skills, the staircase and efforts for builders, and the three sessions jig launched. The reviewer evaluation (ADR 0009) and `internal/session` were later removed with the code only tests reached, and the binary links no session code (`lint TestCLIDoesNotLinkSession`).
 - What survives of ADR 0008 is advice for whoever launches a review session, which is not jig: capability against instructions (no settings from the code under review, `CLAUDE.md` from the committed tree), and a post-round check where the read-only guard used to be.
 
 ## Out of scope
@@ -72,11 +72,11 @@ Not part of this decision:
 | 0006 Go packages are internal | keep | Strengthened: every new door goes through commands, flags, output and exit codes; "unmapped means silent exit" is an exit-code contract. |
 | 0007 gate owns bookkeeping, not judgment | keep | Unchanged for the gate; the "files the reviewer opened" evidence becomes available wherever the harness emits PostToolUse records. |
 | 0008 headless permission model | retire | The harness owns permissions, and `_screen` retires with the box. What survives is advice to whoever launches the review session (not jig): capability versus instructions (no settings from the code under review, `CLAUDE.md` from HEAD's tree); the read-only guard inverts to a post-round check. The kill mechanics move to the background oracle runner as a wedge guard, never a cost cap. |
-| 0009 review eval, structural gold | keep | The gate's default model is named outright rather than derived from the builder staircase. |
+| 0009 review eval, structural gold | keep | The gate's default model is named outright rather than derived from the builder staircase. (the eval itself was removed later; see ADR 0009's status) |
 | 0010 dependencies live on the ticket | keep | The edges feed recall and validate; "a stacked child starts only on a clean parent gate" is enforced at claim or attach time, advisory when interactive. |
 | 0011 the store runs git in process | keep | Motive strengthens: a post-commit hook must return fast, so cheap store writes matter more. |
 | 0012 intent has a provenance | keep; inference inverts | The precedence and provenance stand. Inference stops searching transcripts by file overlap: the ledger knows which session holds the ticket, and the session can state intent at claim. The ledger half applies to tickets whose sessions ran hooks, with the search kept as the fallback. |
-| 0013 a ticket's branch is recorded | keep | Adoption becomes the ordinary shape; the build-lease cases of `chooseBuiltCopy` collapse to the clone or origin; "the commits jig built" reads "the commits jig verified". The default name is `<id>-<slug>`, the id from the tracker that names branches, and `jig/<id>` goes. |
+| 0013 a ticket's branch is recorded | keep | Adoption becomes the ordinary shape; the build-lease cases of `chooseBuiltCopy` collapse to the clone or origin; "the commits jig built" reads "the commits jig verified". The default name is `<id>-<slug>`, the id from the tracker that names branches, and `jig/<id>` goes. (leases removed by ADR 0056) |
 | 0014 demo session at the gate | retire | Already superseded by 0029. |
 | 0015 fix budget and risk floor | keep | "A person at a terminal" is the attached session's owner; the fix-slice size cap loses its fresh-context rationale and stays only as a readability bound. |
 | 0016 tests at agreed seams | keep | The `Seams` section is pulled by the context verb instead of dumped into `slice.json`. |

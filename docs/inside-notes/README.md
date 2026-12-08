@@ -110,10 +110,6 @@ records and advises, and the session does the work.
     issues.
 20. ADR 0063: whether jig's own repo declares a `suite` oracle (the owner's
     call).
-21. ADRs 0009 and 0013 describe `internal/revieweval` and `internal/pool`,
-    which are no longer in the tree, and ADR 0032 still marks both "keep":
-    give each a status line or revision that says what holds now. ADR 0009's
-    derived default model no longer holds either (ADR 0032 names it outright).
 
 ## Decision backstory
 
@@ -428,6 +424,7 @@ Every branch is now built outside jig, so there is no separate entry for one: `j
 - 2026-12-08, migrating jig's own store: "so after jig's own store migrated they named ids that no longer existed"
 
 ### docs/adr/0032-jig-attaches-to-the-harness.md
+- 2026-12-08, stale present tense (the eval and `internal/session` are removed): "The reviewer evaluation (ADR 0009) still launches reviewers on `internal/session`, and the binary links none of that code (`lint TestCLIDoesNotLinkSession`)."
 - 2026-12-08, who decided, date: "The owner's design for attaching jig to the harness (confirmed 2026-10-23) settles it the other way:"
 - 2026-12-08, status (not built): "jig counts only its own run: counting the session's own is not built."
 - 2026-12-08, chart/build status: "## Not built  These were named in the chart and no ticket of the build carries them:  - `jig watch`, a fog item. - Counting the session's own run of the oracle; the `source` field on the `oracle` line stays for it. - Cloud sessions and Remote Control (local first; `jig setup --cloud` only prints an environment script), multi-repo v2 stores in `jig store migrate`, and a live check of any harness but Claude Code (the other adapters and hook files are read from each vendor's documentation and pinned by golden files)."

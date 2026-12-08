@@ -1,5 +1,7 @@
 # The reviewer runs on the dearest rung, and builds and reviews get an effort
 
+**Amended:** the intent summarizer and the review eval's judge, the other sessions named below, are gone with every session jig started, and `staircase.Dearest` went with the review eval; see [ADR 0009](0009-review-eval-structural-gold.md)'s status.
+
 **Amended by [ADR 0032](0032-jig-attaches-to-the-harness.md):** a builder's effort is gone with the builders jig started; the harness's model and effort are recorded when the session says them, never chosen. The reviewer's model and effort are what the agent that records the round reports of itself, and `staircase.Dearest` remains only the reviewer evaluation's default.
 
 The gate picked its reviewer's model with `staircase.Disjoint`: the first rung no builder of the ticket used. With Haiku builders that gave a Sonnet reviewer on round 1 and Opus on rounds 2 and 3, weaker on the full review and stronger on the small re-checks. Since ADR 0019 the default staircase has two rungs, so `Disjoint` gave an invariant-floored Opus build a Sonnet reviewer.
