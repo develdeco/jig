@@ -146,10 +146,11 @@ jobs:
       # A function only tests reach is test support, and lives where only tests
       # import it: deadcode lists every function of the jig binary that no path
       # from main reaches, and any line it prints, or a failure of deadcode
-      # itself, fails the step. There is no exception list. deadcode v0.50.0 is pinned: v0.39.0
-      # panics building the standard library for linux with this Go
-      # (go.mod's, 1.27.4), v0.50.0 is the oldest release measured to run clean, and it prints the same list on linux, darwin and
-      # windows. lint.TestDeadcodeStepFailsOnAnyLine pins
+      # itself, fails the step. There is no exception list. deadcode v0.50.0 is
+      # pinned: v0.39.0 panics building the standard library for linux with
+      # this Go (go.mod's, 1.27.4), v0.50.0 is the oldest release measured to
+      # run clean, and it prints the same list on linux, darwin and windows.
+      # lint.TestDeadcodeStepFailsOnAnyLine pins
       # the run line below and runs this script.
       - name: deadcode
         if: runner.os == 'Linux'

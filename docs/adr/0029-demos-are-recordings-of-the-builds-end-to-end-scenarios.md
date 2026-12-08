@@ -43,9 +43,9 @@ A reviewer's words reach the store, so the instruction to cite by scenario, step
 
 The reviewer reads the files by their paths with the tools it already has, so no grant is added. A headless session's `Read`, `Glob` and `Grep` are not scoped to the lease (ADR 0008): the screen names credential locations only, and `review.json`, the intent and the journal already sit outside the lease. Edits stay scoped as they were, and the reviewer gets no write directory for this. The list's path travels in the dispatch (`ExtraReadFile`), which grants nothing, so that a backend that spells the prompt's paths for its session spells it too (herdr on Windows: the WSL mount).
 
-## Parts
+## Steps
 
-The parts, in order, and the numbers the code comments cite:
+The steps, in order; code comments cite them as "ADR 0029, step N":
 1. The recording format and its SVG rendering (`internal/termrec`).
 2. Capture: a pseudo-terminal recorder, and the pipe-stamping one jig's own tests use.
 3. Build-phase collection: jig's oracle run at a builder's green gives the scenarios a directory to record into, verifies what they wrote, and records the manifest with the commit.

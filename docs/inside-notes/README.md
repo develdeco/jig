@@ -34,7 +34,8 @@ records and advises, and the session does the work.
 - Releases: the latest release is v0.1.2 (2026-09-29). It and v0.1.1 are the
   earlier design, which ran its own builder sessions; the design the product
   docs describe is installed from `main`. The README states this as a current
-  fact in Getting started and in the cloud-session row.
+  fact in Run it and Known limitations, and docs/setup.md in Installers and
+  the cloud-session row.
 - v0.1.1 installed and printed its version but failed at the first thing a user
   did with it; the release smoke workflow (`.github/workflows/smoke.yml`) exists
   for that reason.
@@ -45,7 +46,9 @@ records and advises, and the session does the work.
   the session's questions and on each sub-step as it starts and ends. The
   person answered the session's two questions with the answers it recommended
   and allowed the shell commands Claude Code asked about; the frames of three,
-  which showed a home folder, are cut. The session took 11m 29s.
+  which showed a home folder, are cut. The session took 11m 29s. It was
+  recorded on 2026-10-28, before ADR 0052, so jig ran the slice's oracle
+  itself in it.
 - CI: Linux, macOS and Windows legs; a docs-only pull request runs `./lint`.
   Windows is the slowest leg. Undated figures removed from `ci.yml` comments:
   verifydeliver 843 s beside cmd/jig's 852 s in a 1,050-1,110 s step; gitx 61 s
@@ -60,7 +63,7 @@ records and advises, and the session does the work.
 ## Open work
 
 1. Cut a release that carries the current design (`.github/workflows/release.yml`,
-   `.goreleaser.yaml`), then update README.md's Getting started, the cloud-session
+   `.goreleaser.yaml`), then update README.md's Run it and Known limitations, docs/setup.md's Installers and cloud-session
    row and Known limitations, and the Status above.
 2. `jig watch`: not built.
 3. Cloud sessions and Remote Control beyond the setup script `jig setup --cloud`
@@ -110,6 +113,8 @@ records and advises, and the session does the work.
     issues.
 20. ADR 0063: whether jig's own repo declares a `suite` oracle (the owner's
     call).
+21. Re-record the README demo with jig as it is, then drop the demo line from
+    README.md's Known limitations and the caveat in `docs/walkthrough.md`.
 
 ## Decision backstory
 
@@ -217,13 +222,14 @@ ADR keeps its decision, evidence and revisions.
 ## Removed wording, verbatim
 
 Kept so the original text can be found without digging through git history.
+Relative links in the quotes are rewritten to resolve from this file.
 Every entry was moved on 2026-12-08, when these notes were made.
 
 ### README.md
 - 2026-12-08, release status, rewritten as current fact: "No release carries this design yet (v0.1.x is the earlier one, which ran its own builder sessions), so install from `main`, with Go 1.27.4 or newer:"
 - 2026-12-08, release status, rewritten as current fact: "Once a release has it, the installers need no Go toolchain: they verify the release checksum and install to a user directory."
 - 2026-12-08, release status, rewritten as current fact: "the script installs the latest release, so it works once a release carries this design"
-- 2026-12-08, backstory wording, rewritten as what each ADR decides: "[ADR 0032](docs/adr/0032-jig-attaches-to-the-harness.md) is the one behind this design, and [ADR 0033](docs/adr/0033-phases-are-asked-for-by-prompt.md) the one behind asking for a phase by prompt."
+- 2026-12-08, backstory wording, rewritten as what each ADR decides: "[ADR 0032](../../docs/adr/0032-jig-attaches-to-the-harness.md) is the one behind this design, and [ADR 0033](../../docs/adr/0033-phases-are-asked-for-by-prompt.md) the one behind asking for a phase by prompt."
 - 2026-12-08, open work, replaced by Known limitations: "## Roadmap
 
 Not built yet: `jig watch`, cloud sessions and Remote Control beyond the printed setup script, and a live check of any harness but Claude Code. Further out: Jira and Linear mirrors and nix packaging."
@@ -253,7 +259,7 @@ Not built yet: `jig watch`, cloud sessions and Remote Control beyond the printed
 | gate | jig launched a reviewer session on the dearest rung, an intent summarizer first, and prompted for triage | `jig gate` opens a recorded round; any fresh-context agent reports it; independence is recorded from who built, not enforced |
 | publish | reconciled, revalidated, wrote the memorize commit and squashed on the branch, launched a pick session, then pushed | pushes the reviewed head unchanged, or only renders the body, or records a PR; the demo is a picks file |
 
-Every branch is now built outside jig, so there is no separate entry for one: `jig claim` records the branch the work is on when it names no ticket ([A ticket's branch](#a-tickets-branch)), and `jig gate <ticket> --branch <name>` still adopts a branch for a ticket that has no brief and no slices at all, which `publish` then pushes as it is. See [A ticket's branch](#a-tickets-branch) and [Publish](#publish)."
+Every branch is now built outside jig, so there is no separate entry for one: `jig claim` records the branch the work is on when it names no ticket ([A ticket's branch](../../ARCHITECTURE.md#a-tickets-branch)), and `jig gate <ticket> --branch <name>` still adopts a branch for a ticket that has no brief and no slices at all, which `publish` then pushes as it is. See [A ticket's branch](../../ARCHITECTURE.md#a-tickets-branch) and [Publish](../../ARCHITECTURE.md#publish)."
 - 2026-12-08, old journal: "(an older journal wrote the round on it)"
 - 2026-12-08, old ledger lines: "and, in a ledger an older jig wrote, `verify-spawned`, which nothing reads (a ledger written before ADR 0034 may also hold `graph` lines, which nothing reads)."
 - 2026-12-08, old ledger lines: "and a line an older jig wrote that names none is on none"
@@ -278,14 +284,14 @@ Every branch is now built outside jig, so there is no separate entry for one: `j
 - 2026-12-08, old publish: "an extra entry of the ticket that an older publish appended is dropped"
 - 2026-12-08, time-bound: "(Claude Code today; Codex, Gemini CLI, Cursor, GitHub Copilot and OpenCode by the same floor)"
 - 2026-12-08, backstory of a removed stage: "The stages after the digester:"
-- 2026-12-08, false claim + time-bound: "the verifier is a separate process started by git or by a hook, and the store on disk and the machine ledger are the entire interface between them and the session. That's [ADR 0004](docs/adr/0004-disk-only-pipeline-seam.md) made literal, and deliberate: any of them is splittable into its own binary later with a `git mv`, no refactor required."
+- 2026-12-08, false claim + time-bound: "the verifier is a separate process started by git or by a hook, and the store on disk and the machine ledger are the entire interface between them and the session. That's [ADR 0004](../../docs/adr/0004-disk-only-pipeline-seam.md) made literal, and deliberate: any of them is splittable into its own binary later with a `git mv`, no refactor required."
 - 2026-12-08, history framing: "with none, every word is read as it was before refs."
 - 2026-12-08, time-bound: "(the mirror still writes one for a chart with no issue)"
 - 2026-12-08, wording ("fleet frontier" read as the removed package): "carries the same rule to the fleet frontier, which offers its queued slices"
 - 2026-12-08, history framing: "a legacy chart has none of these keys."
 - 2026-12-08, stale ledger claim: "`verify-spawned`, which nothing reads."
 - 2026-12-08, history: " (they once floored a builder's model to the dearest rung)"
-- 2026-12-08, history/time-bound: "Nothing in the binary reads the declared invariants today. They floored a dispatch's model rung to the dearest model while jig chose models ([ADR 0019](docs/adr/0019-builders-open-on-sonnet-and-climb-on-failure.md)); with the staircase gone from the binary ([ADR 0032](docs/adr/0032-jig-attaches-to-the-harness.md)) the list is still validated and `Manifest.MatchesInvariant` still answers, so existing manifests keep loading and a later check can use it."
+- 2026-12-08, history/time-bound: "Nothing in the binary reads the declared invariants today. They floored a dispatch's model rung to the dearest model while jig chose models ([ADR 0019](../../docs/adr/0019-builders-open-on-sonnet-and-climb-on-failure.md)); with the staircase gone from the binary ([ADR 0032](../../docs/adr/0032-jig-attaches-to-the-harness.md)) the list is still validated and `Manifest.MatchesInvariant` still answers, so existing manifests keep loading and a later check can use it."
 - 2026-12-08, history: "The first layout kept the link at `65` and the record beside it as `65.yaml`; a record there is read as a fallback where its folder has none, and the next sync moves it into the folder (`Store.MoveFlatTrackerRecords`) and replaces the old link, with no schema bump because both layouts read the tree." and "a record still in `<ticket>/tracker/github.yaml` or `charts/<name>/github.yaml`, where the mirror first kept them,"
 - 2026-12-08, history: "Every approval recorded before illustrations existed keeps its hash and stays current."
 - 2026-12-08, history framing: "so a jig that predates `closed:` refuses"

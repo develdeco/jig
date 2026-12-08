@@ -1,6 +1,6 @@
 # Review eval: gold is structural, not a pattern over prose
 
-**Status:** the review eval this ADR describes (`internal/revieweval`, and the `internal/session` it launched reviewers through) was removed with the rest of the code only tests reached, and CI's `deadcode` step keeps such code out. This ADR is the record of that eval's design; its principle, that gold is structural and never a pattern over prose, is the rule for any review eval that comes back. Its default model went with it: jig names no reviewer model, and a round records the model its reviewer reports ([ADR 0023](0023-the-reviewer-runs-on-the-dearest-rung-and-builds-and-reviews-get-an-effort.md)).
+**Status:** the review eval this ADR describes (`internal/revieweval`, and the `internal/session` it launched reviewers through) was removed with the rest of the code only tests reached, and CI's `deadcode` step keeps such code out. This ADR is the record of that eval's design; its principle, that gold is structural and never a pattern over prose, is the rule for any review eval that comes back. Its default model went with it: jig chooses no reviewer model itself; `jig gate` advises `model: opus` for a reviewer subagent unless the person named another, and a round records the model its reviewer reports ([ADR 0023](0023-the-reviewer-runs-on-the-dearest-rung-and-builds-and-reviews-get-an-effort.md)).
 
 `internal/revieweval` measures the gate reviewer's own quality: whether a
 real review round, run through the real code path, finds the problems a

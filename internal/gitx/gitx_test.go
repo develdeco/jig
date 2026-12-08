@@ -539,7 +539,7 @@ func TestFileExistsAtRev(t *testing.T) {
 }
 
 // TestFileExistsAtRevIgnoresTheWorkingTree checks the wedge scenario a
-// message-text match on git's cat-file output falls into: a path
+// message-text match on git's cat-file output would fall into: a path
 // that git ignores, so it is never tracked at any rev, but that happens to
 // sit on disk right now (for example an oracle regenerated it in a lease).
 // The working tree must never make an absent path look present, or the

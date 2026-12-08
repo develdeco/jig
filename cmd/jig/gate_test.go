@@ -186,10 +186,10 @@ func TestGateReportHintNamesTheOrderWhenFixSlicesAreQueuedToo(t *testing.T) {
 // proxy for it. A round queuing fix slices is only one way for the frontier
 // to be short of green: `jig gate --early` reviews an unfinished frontier
 // and can leave an ask undecided having queued nothing at all, which a
-// fix-slice count reads as green while the check does not. The bare
-// `jig gate <ticket>` as the hint would be refused with
-// GATE_NOT_GREEN the moment anyone ran it, so the hint must name the
-// frontier's own next step.
+// fix-slice count reads as green while the check does not. A hint naming
+// the bare `jig gate <ticket>` there would be refused with GATE_NOT_GREEN
+// the moment anyone ran it, so the hint must name the frontier's own next
+// step.
 func TestGateReportHintReadsTheFrontierNotTheFixSliceCount(t *testing.T) {
 	t.Parallel()
 	report := verifydeliver.GateReport{

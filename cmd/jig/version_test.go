@@ -177,8 +177,9 @@ func TestFormatCommit(t *testing.T) {
 	}
 }
 
-// TestDirtySuffixAppearsOnce guards a failure mode: Go's toolchain already appends "+dirty" to Main.Version for
-// a modified tree, so formatVersion must pass that through untouched, and
+// TestDirtySuffixAppearsOnce guards a failure mode: Go's toolchain already
+// appends "+dirty" to Main.Version for a modified tree, so formatVersion
+// must pass that through untouched, and
 // formatCommit must not append its own "+dirty" from vcs.modified. Across
 // both fields combined, "+dirty" must appear exactly once.
 func TestDirtySuffixAppearsOnce(t *testing.T) {

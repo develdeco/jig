@@ -2,7 +2,9 @@
 
 What the [README](../README.md)'s demo shows, step by step: one Claude Code
 session takes a bug fix on a small shop project from a prompt that names no
-ticket to a published pull request, with `jig tui` open beside it.
+ticket to a published pull request, with `jig tui` open beside it. The video
+was recorded with an earlier jig, which ran a slice's oracle itself and whose
+screens differ; the steps below are what jig does now.
 
 The prompt:
 

@@ -66,23 +66,24 @@ own `intent` block, so the prompt's job is only to say what `"brief"`,
 `"explicit"` and `"none"` each mean, not to restate this round's
 particular value.
 
-The fourth source, `"inferred"`, comes from a
+The fourth source, `"inferred"`, came from a
 summarizer session reading local Claude Code transcripts for a
 file-overlap match with this round's own scope diff, dispatched only
-when no intent is already recorded. It is a hint, not binding, and it
-still goes through `intent.md` - the same file, a different source
-value. `resolveIntent` accepts only the source values jig itself
-records to `intent.md` - `"explicit"` and `"inferred"` - and refuses
+when no intent was already recorded (the summarizer is gone; see the
+amendment at the top). It was a hint, not binding, and it went through
+`intent.md` - the same file, a different source value. `resolveIntent`
+accepts only `"explicit"`, which jig records, and `"inferred"`, which an
+earlier jig recorded, and refuses
 anything else with `INTENT_INVALID_SOURCE`, so a new source is added to
 that accepted set, the one place the precedence's own source check
 lives, not to the precedence itself.
 
 ## Amendment: inference
 
-`"inferred"` lives in `internal/intent` plus
-`internal/verifydeliver/intent_infer.go`. It runs in the reviewer source
-(`review.go`'s `Round`, calling `intent_infer.go`'s `inferIntent`), not
-`Gate`, since only the reviewer source holds the backend and computes the
+`"inferred"` lived in `internal/intent` plus
+`internal/verifydeliver/intent_infer.go`, which now only finds the
+session excerpt a round's request names as `intent_excerpt`. It ran in the
+reviewer source (`review.go`'s `Round`), not `Gate`, since only the reviewer source holds the backend and computes the
 scope diff, and only when
 `resolveIntent` came back `"none"` and the round is about to dispatch a
 reviewer at all - nothing changed and nothing outstanding skip the round

@@ -41,8 +41,8 @@ import (
 // run to completion instead.
 const syncTimeout = 2 * time.Minute
 
-// Deps bundles what Sync needs beyond the store and project config: a test hands its own Client (and need touch no network), production
-// leaves it nil to build the real one against api.github.com with the
+// Deps bundles what Sync needs beyond the store and project config: a test
+// hands its own Client (and need touch no network), production leaves it nil to build the real one against api.github.com with the
 // token `gh auth token` prints.
 type Deps struct {
 	Store *store.Store

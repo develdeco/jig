@@ -155,6 +155,8 @@ docs/               guides, diagrams, ADRs, inside notes (build history, status)
 ## Known limitations
 
 - The latest release predates the commands described here; install from `main`.
+- The demo video was recorded with an earlier jig, which ran a slice's oracle
+  itself; the [walkthrough](docs/walkthrough.md) describes jig as it is.
 - No harness but Claude Code is checked live; hook files for the others are
   written from their documentation.
 - Cloud sessions get a printed setup script only (`jig setup --cloud`).
