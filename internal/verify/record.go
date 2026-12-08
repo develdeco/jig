@@ -10,9 +10,8 @@ package verify
 // verification to fail: a directory that cannot be made means the oracle runs
 // without one, and a refused collection is a journaled line, not a red run.
 //
-// The functions here are the frontier's, made to take what they used to read
-// from its run context (the jig home, the store id, the ticket and a journal
-// writer) in a recorder.
+// The functions here take the jig home, the store id, the ticket and a journal
+// writer in a recorder, not from a run context.
 
 import (
 	"bytes"

@@ -350,7 +350,7 @@ func TestIntakeTrackerItem(t *testing.T) {
 		"or a tracker item to take (`jig next 48` reads it), is fresh work",
 		"an item is one need, one issue",
 	)
-	// The old question about what the item is to the chart, written as two
+	// A retired question about what the item is to the chart, written as two
 	// joined strings so no file holds it, and an item's --issue clause.
 	oldQuestion := "what the item is " + "to the chart"
 	wantNone(t, "the intake and here skills", core+needs+verdict+here, oldQuestion, "jig ticket new --issue", "gh issue", "gh api")

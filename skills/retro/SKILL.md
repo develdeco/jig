@@ -17,7 +17,7 @@ Finds the repeated mistake, proposes the fix, waits for a yes.
 
 Always present the proposed edit and its evidence for approval before it lands. Retro never applies its own proposal - that step is the human's, every time.
 
-The `retro` binary verb (running this mining as one command) is deferred: v0.2. Until then, this skill performs the mining by hand.
+This skill performs the mining by hand; there is no `retro` verb.
 
 ## Done when
 

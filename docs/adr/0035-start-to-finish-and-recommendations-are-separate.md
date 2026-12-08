@@ -1,8 +1,8 @@
 # A start-to-finish run and going with recommendations are separate
 
-[ADR 0033](0033-phases-are-asked-for-by-prompt.md) let a prompt name several phases for an automatic run (decision 37) and let it hand over the person's two moments (decision 38): "go with your recommendations" handed over the brief's approval, and a prompt that ended at the pull request, or said "and publish it", handed over the publish approval. The README's recording read "Take SHOP-1 from brief to PR ... go with your recommendations, then build it, review it and publish it", so the one run showed both at once, and a prompt that only named the phases already gave the publish away.
+[ADR 0033](0033-phases-are-asked-for-by-prompt.md) let a prompt name several phases for an automatic run (decision 37) and let it hand over the person's two moments (decision 38): "go with your recommendations" handed over the brief's approval, and a prompt that ended at the pull request, or said "and publish it", handed over the publish approval. So naming the phases and handing over the decisions were tangled: a prompt that only named the phases already gave the publish away.
 
-The owner's rule (2026-10-27): running from start to finish means the main session goes on to each next phase without waiting for a prompt to start it; it does not mean the session decides for the person. The questions are still asked, and in the recording it looks like the person answering them. Going with recommendations is a separate thing the prompt has to say. A run can be start-to-finish, go with recommendations, or both, and only both runs with nobody to ask.
+Running from start to finish means the main session goes on to each next phase without waiting for a prompt to start it; it does not mean the session decides for the person. The questions are still asked, and the person answers them. Going with recommendations is a separate thing the prompt has to say. A run can be start-to-finish, go with recommendations, or both, and only both runs with nobody to ask.
 
 ## Decision
 
@@ -15,5 +15,4 @@ The owner's rule (2026-10-27): running from start to finish means the main sessi
 ## Consequences
 
 - A person who wants a whole ticket done without stopping says both: "take it from brief to PR, and go with your recommendations". One who wants to answer the questions and approve, but not to type a prompt per phase, says only the first.
-- The README's recording asks without recommendations, so the session's questions and the approvals show the person answering them.
 - Supersedes the hand-over of the publish in [ADR 0033](0033-phases-are-asked-for-by-prompt.md)'s decision 38.

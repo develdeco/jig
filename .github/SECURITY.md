@@ -48,9 +48,11 @@ In scope - what jig itself guarantees, and a report that breaks one of these:
   in a store, and holds the first 400 bytes of each command a session ran and the
   files it touched, for sessions in jig projects only.
 - Verification running something other than the commit's own work. `jig verify`
-  runs the slice's oracle in a fresh detached worktree of the commit, reads the
-  manifest from that checkout and checks the tree clean first, so its record is
-  evidence of exactly that commit; a run bound (`timeout:`) ends its process
+  runs the slice's oracle in the builder's own worktree and reads the manifest
+  there; a run covers the commit only when the tree was clean before and after,
+  HEAD did not move, the command was the slice's own oracle run at the
+  worktree's root, and HEAD descends from the ticket's start, so its record
+  is evidence of exactly that commit; a run bound (`timeout:`) ends its process
   tree. An oracle that escapes the worktree through jig's own machinery, or a
   record that names a commit it did not run on, is in scope. The oracle command
   itself is the repo's, run with your rights: see below.

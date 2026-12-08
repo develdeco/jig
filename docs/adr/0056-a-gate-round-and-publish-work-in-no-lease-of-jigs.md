@@ -14,7 +14,7 @@ Everything a round reads from its lease is a read of a commit: the manifest at t
 - no copy anywhere: refused, `BRANCH_NOT_FOUND`;
 - no clone mapped for the repo on this machine: refused, `CLONE_NOT_MAPPED`, with `jig map <repo>=<path>` as the way on. The lease let a gate review origin's copy of a repo nobody had cloned; the work is built in a clone now, and a repo with none has nothing to read or to push from.
 
-Whichever copy it is must hold every commit the journal records jig built, or the command is refused, `BUILT_COMMITS_MISSING` (what was `BUILD_LEASE_MISSING`, with the build lease gone from it). The commits are found by id, so the refusal says to join with a merge, not a rebase. The build lease an earlier jig kept is no copy any more; nothing creates one.
+Whichever copy it is must hold every commit the journal records jig built, or the command is refused, `BUILT_COMMITS_MISSING`. The commits are found by id, so the refusal says to join with a merge, not a rebase. The build lease an earlier jig kept is no copy any more; nothing creates one.
 
 The round reads the head's manifest from git (`manifest.ResolveAt`, beside `Resolve`, which reads a working directory), its diffs, hunks and ancestry with the head named by its sha, and `origin/<target>` from the fetched refs. No directory is made under `<jig home>/pool`.
 

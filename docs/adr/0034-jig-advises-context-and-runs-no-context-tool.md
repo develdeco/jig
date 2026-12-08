@@ -1,8 +1,8 @@
 # jig advises context and runs no context tool
 
-[ADR 0026](0026-a-code-graph-gives-the-builder-its-starting-points.md) gave a builder starting points: before each dispatch jig brought the lease's code graph up to date and asked it about the slice's goal. [ADR 0032](0032-jig-attaches-to-the-harness.md) moved that run into `jig context`. Today, when a store's config names `graphify` under `context:` and the binary is on PATH, every `jig context` runs `graphify update .` (bounded at 5 minutes) and `graphify query` (1 minute) in the person's clone, adds `/graphify-out/` to the clone's `info/exclude`, prints a `related` block and records a `graph` line in the machine ledger.
+[ADR 0026](0026-a-code-graph-gives-the-builder-its-starting-points.md) gave a builder starting points: before each dispatch jig brought the lease's code graph up to date and asked it about the slice's goal. [ADR 0032](0032-jig-attaches-to-the-harness.md) moved that run into `jig context`. Under ADR 0032, when a store's config names `graphify` under `context:` and the binary is on PATH, every `jig context` runs `graphify update .` (bounded at 5 minutes) and `graphify query` (1 minute) in the person's clone, adds `/graphify-out/` to the clone's `info/exclude`, prints a `related` block and records a `graph` line in the machine ledger.
 
-Under ADR 0032 that is a box. jig runs, on the session's behalf, a tool the session already has or can choose (a graph skill, search, an editor's symbols), in the person's clone, with jig's question and jig's bounds, and holds `jig context` for as long as the tool takes. Whether a graph is worth building, what to ask it and how to read the answer is the session's judgment. The owner's rule (2026-10-26): jig does not run context tools for the agent; it says what context to gather, and the agent gathers it with the tools at its disposal. The rule covers context tools only. git, gh, the claude CLI, the oracles and jig itself are jig's own work (the store, verification, publish), not context for the agent, and they stay.
+Under ADR 0032 that is a box. jig runs, on the session's behalf, a tool the session already has or can choose (a graph skill, search, an editor's symbols), in the person's clone, with jig's question and jig's bounds, and holds `jig context` for as long as the tool takes. Whether a graph is worth building, what to ask it and how to read the answer is the session's judgment. The rule: jig does not run context tools for the agent; it says what context to gather, and the agent gathers it with the tools at its disposal. The rule covers context tools only. git, gh, the claude CLI, the oracles and jig itself are jig's own work (the store, verification, publish), not context for the agent, and they stay.
 
 ## Decision
 
@@ -14,7 +14,7 @@ Under ADR 0032 that is a box. jig runs, on the session's behalf, a tool the sess
 
 **What goes with the run:**
 
-- `internal/graphify` (the plane, `Detect`, `DetectWith`, `Noop` and the unused `Affected`), and in `slicectx` the graph query, `Input.Graph`, `Input.RecordGraph`, `Context.Related` and the `related` block. The reviewer's `must_review` and publish's oracle scoping, which ADR 0026 named as later uses of the plane, are not built: they would be the same box.
+- `internal/graphify` (the plane, `Detect`, `DetectWith`, `Noop` and the unused `Affected`), and in `slicectx` the graph query, `Input.Graph`, `Input.RecordGraph`, `Context.Related` and the `related` block. The reviewer's `must_review` and publish's oracle scoping, which ADR 0026 named as further uses of the plane, are not done: they would be the same box.
 - The `context:` key. Nothing reads it, and the config loader stops decoding it. A store that has it still loads, since the loader ignores keys it does not know, and the v2-to-v3 migration edits the document, so the key travels along untouched.
 - The machine ledger's `graph` line: `ledger.Graph` and `journal.EventGraph`. Lines already in a ledger stay, and `jig events` shows them as it shows any line no fold uses.
 - The `/graphify-out/` exclude. jig writes none. Lines it wrote into clones' `info/exclude` stay: jig cannot tell its line from one the person wrote, and an exclude line is harmless. Keeping a tool's output out of commits is the tool's or the person's job.
@@ -27,7 +27,7 @@ ADR 0026 is superseded: its premise holds (a session starts cold, and starting p
 
 - `jig context` is a read. It never waits on a cold graph, writes nothing into the person's clone, and prints the same whether or not a context tool is installed.
 - A session with a graph skill gets what `related` gave by asking it, with its own question. A session without one searches, as it did when the project had not opted in.
-- The ledger no longer records which starting points a session was handed. Nothing read that record.
+- The ledger does not record which starting points a session was handed; nothing would read it.
 - A project that had opted in sees the `related` block disappear with no warning. The key is inert rather than refused, so no store breaks.
 
 ## Rejected alternatives

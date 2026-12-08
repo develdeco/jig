@@ -1,5 +1,7 @@
 # Review eval: gold is structural, not a pattern over prose
 
+**Status:** the review eval this ADR describes (`internal/revieweval`, and the `internal/session` it launched reviewers through) was removed with the rest of the code only tests reached, and CI's `deadcode` step keeps such code out. This ADR is the record of that eval's design; its principle, that gold is structural and never a pattern over prose, is the rule for any review eval that comes back. Its default model went with it: jig chooses no reviewer model itself; `jig gate` advises `model: opus` for a reviewer subagent unless the person named another, and a round records the model its reviewer reports ([ADR 0023](0023-the-reviewer-runs-on-the-dearest-rung-and-builds-and-reviews-get-an-effort.md)).
+
 `internal/revieweval` measures the gate reviewer's own quality: whether a
 real review round, run through the real code path, finds the problems a
 case seeded on purpose and stays quiet about the code that is actually
@@ -10,9 +12,9 @@ decide a finding's fate on a real ticket, and reads a round's starting
 history from the store's own `gate/round-N/findings.yaml`, folded the same
 way Gate folds it: `findings.go` exports that fold as one type and one
 function, `Fold` and `FoldBefore`, wrapping - not replacing - the four
-unexported helpers `gate.go` used to wire together inline
+unexported helpers that fold a ticket's rounds
 (`cumulativeFindings`, `openAndNotedFindingsList`, `dismissedFindingsList`,
-`toDismissedFindingList`). `Gate` itself now calls `FoldBefore`, so a
+`toDismissedFindingList`). `Gate` itself calls `FoldBefore`, so a
 corpus run and a real gate round can never disagree. The eval stops short
 of routing: a round's fate is exactly `ApplyRound`'s own status assignment,
 what a fresh finding carries before any human, or `--yes`, decides it,
@@ -123,12 +125,11 @@ finding rests on structure alone just the same and is not marked, so a
 run with no judge is a structural check. The live path always runs the
 model judge.
 
-The five cases ported from the earlier corpus kept their code, but
-`clean`, `loopvar-trap` and `tenant-leak` lost sentences that gave the
-reviewer the verdict: a brief saying the diff is correct, a brief
-explaining the rule the trap tests, and a comment arguing the trap is
-safe. A case must not tell the reviewer what it is testing, so this is a
-deliberate content change, not only a translation to the new gold shape.
+A case must not tell the reviewer what it is testing, so `clean`,
+`loopvar-trap` and `tenant-leak` carry no sentence that gives the
+reviewer the verdict: no brief saying the diff is correct, no brief
+explaining the rule the trap tests, no comment arguing the trap is
+safe.
 
 Seeded gold is written into a case when the case is built, not discovered
 by eyeballing a review afterward - `gold.yaml`'s findings and traps are
@@ -141,7 +142,7 @@ fold always comes from the case's own recorded
 `round-(N-1)/findings.yaml`, copied into the eval store before round N
 runs, never from what this run's reviewer said in round N-1, so a round
 that drifts off course cannot drag a later round down or inflate it, and
-free-running drift is left for later. A round's verdict has three
+free-running drift is out of scope (see below). A round's verdict has three
 values. It is FAIL when it is refused or failed, or when `Missed`,
 `Lost`, `DroppedQuestions`, `Misattributed`, `FalseAlarms`,
 `Relitigated` or `WrongPriors` is not empty. Otherwise it is PROVISIONAL
@@ -228,16 +229,15 @@ The eval repo's per-round git identity and commit date are fixed, so two
 runs of the same corpus produce comparable shas. The default model is
 derived, not hardcoded: the rung after the cheapest, the pick `Gate`
 itself makes once an unattended ticket's builders have used the cheapest
-rung - the earlier default returned the cheapest rung itself, only what
-`Gate` picks before any builder has dispatched, the wrong default once a
-ticket has slices.
+rung. The cheapest rung itself, what `Gate` picked before any builder had
+dispatched, was the wrong default once a ticket had slices.
 
-Deferred, each recorded so later work does not have to re-derive why:
+Not covered, each recorded with its reason:
 
-- **Capturing cases from real tickets into a corpus.** Today's cases are
+- **Capturing cases from real tickets into a corpus.** Cases are
   hand-built; growing the corpus from what a real reviewer actually missed
-  or invented on a real ticket is its own change, and probably belongs
-  outside this repo rather than in it.
+  or invented on a real ticket probably belongs outside this repo rather
+  than in it.
 - **Free-running multi-round drift**, where a case's later round starts
   from what an earlier live round actually reported rather than the
   case's recorded history. Teacher-forcing measures each round's own
@@ -248,4 +248,4 @@ Deferred, each recorded so later work does not have to re-derive why:
   person's own catch, something the reviewer missed outright, to become a
   recorded decision this eval could later score. Recovering a miss this
   way is a real thing a good review process could do; jig's triage does
-  not do it yet.
+  not do it.

@@ -55,7 +55,7 @@ type prsFound struct {
 // (hand-edited, or written by a bridge version that omitted it;
 // records the bridge wrote are adopted as they are)
 // stays in the result with no State, listed in the body and kept in the
-// record exactly as before this re-check existed - it is only left out of
+// record - it is only left out of
 // the PullRequestsByIDs lookup, rather than sent as an empty id. An entry
 // PullRequestsByIDs does send but GitHub answers NOT_FOUND for (that
 // can mean the token lost access, not that the pull request is gone) stays
@@ -111,8 +111,7 @@ func findPullRequests(ctx context.Context, client github.Client, cfg project.Con
 			if rec.NodeID == "" {
 				// A recorded entry with no node_id (hand-edited, or written by a
 				// bridge version that omitted it) cannot be re-checked by id. It
-				// stays listed and recorded with no State, exactly as before this
-				// re-check existed; only the PullRequestsByIDs lookup leaves it
+				// stays listed and recorded with no State; only the PullRequestsByIDs lookup leaves it
 				// out, rather than sending GitHub an empty id and failing the
 				// whole sync over one malformed record.
 				out[i].prs = append(out[i].prs, PRRef{Owner: rec.Owner, Repo: rec.Repo, Number: rec.Number})

@@ -29,10 +29,9 @@ else its `intent.md` and the source recorded there, else `"none"`.
 was asked for, the reviewer's fix definition turns on it. `"none"` is not
 a missing value jig quietly falls back from; it is itself information -
 nothing states what this change is for - and the reviewer is told exactly
-that, in the same place it would otherwise be told what does. A later
-source, `"inferred"` (a planned addition, not yet built: reading Claude
-Code transcripts for a file-overlap match), is a hint rather than
-binding: it can shape a fix judgment but a human never handed jig those
+that, in the same place it would otherwise be told what does. A fourth
+source, `"inferred"` (reading Claude Code transcripts for a file-overlap
+match, below), is a hint rather than binding: it can shape a fix judgment but a human never handed jig those
 words, so it never overrides an ask the way a brief or an explicit
 intent would.
 
@@ -67,25 +66,24 @@ own `intent` block, so the prompt's job is only to say what `"brief"`,
 `"explicit"` and `"none"` each mean, not to restate this round's
 particular value.
 
-What that later addition brings: a fourth source, `"inferred"`, from a
+The fourth source, `"inferred"`, came from a
 summarizer session reading local Claude Code transcripts for a
 file-overlap match with this round's own scope diff, dispatched only
-when no intent is already recorded. It is a hint, not binding, and it
-still goes through `intent.md` - the same file, a different source
-value. `resolveIntent` accepts only the source values jig itself ever
-records to `intent.md` - today, only `"explicit"` - and refuses anything
-else with `INTENT_INVALID_SOURCE`, so this later addition is not free:
-landing it means adding `"inferred"` to that accepted set, the one place
-the precedence's own source check lives, not a change to the precedence
-itself.
+when no intent was already recorded (the summarizer is gone; see the
+amendment at the top). It was a hint, not binding, and it went through
+`intent.md` - the same file, a different source value. `resolveIntent`
+accepts only `"explicit"`, which jig records, and `"inferred"`, which an
+earlier jig recorded, and refuses
+anything else with `INTENT_INVALID_SOURCE`, so a new source is added to
+that accepted set, the one place the precedence's own source check
+lives, not to the precedence itself.
 
-## Amendment: inference is built
+## Amendment: inference
 
-`"inferred"` now exists, in `internal/intent` plus
-`internal/verifydeliver/intent_infer.go`. It runs where the earlier text
-above already said it would need to: the reviewer source
-(`review.go`'s `Round`, calling `intent_infer.go`'s `inferIntent`), not
-`Gate`, since only the reviewer source holds the backend and computes the
+`"inferred"` lived in `internal/intent` plus
+`internal/verifydeliver/intent_infer.go`, which now only finds the
+session excerpt a round's request names as `intent_excerpt`. It ran in the
+reviewer source (`review.go`'s `Round`), not `Gate`, since only the reviewer source holds the backend and computes the
 scope diff, and only when
 `resolveIntent` came back `"none"` and the round is about to dispatch a
 reviewer at all - nothing changed and nothing outstanding skip the round
@@ -96,7 +94,7 @@ not skip the round, only the inference attempt within it.
 recorded `cwd`'s git common dir (`internal/gitx.CommonDir`, the package
 that already owns every git call) is the same directory as the common dir
 of the operator's mapped clone (`Deps.Machine` reaches
-`RoundInput.OperatorClone` through a new `verifydeliver.operatorClone`,
+`RoundInput.OperatorClone` through `verifydeliver.operatorClone`,
 shared with `identityDir`'s existing lookup). Common dir, never a remote
 URL: a linked worktree of the operator's clone shares it and counts, while
 a jig lease clone of the very same remote gets its own and never does -
@@ -188,8 +186,8 @@ untracked or ignored paths itself. That restore is `resetLeasePristine`
 reviewer round use, so it does remove untracked paths. How it behaves with
 a Windows junction - `git clean -fd` can descend through an untracked
 junction a session planted in the lease and delete what the junction
-points at - is a known gap of that shared restore, tracked separately from
-this inference, which neither adds to it nor closes it.
+points at - is a known gap of that shared restore, which this inference
+neither adds to nor closes.
 
 The scratch directory is removed with `os.RemoveAll`. That is safe
 whatever the session left in it, because `RemoveAll` removes a symlink or
@@ -265,5 +263,4 @@ And discovery keeps a transcript only when its file was last written no
 later than an hour after the head commit, so the authoring session is not
 found when it is still being written to later - most directly, when the
 author runs `jig gate` from it. Filtering on the session's first record
-instead, with the file's mtime only for the lower bound, would keep it; a
-follow-up.
+instead, with the file's mtime only for the lower bound, would keep it.

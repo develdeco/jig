@@ -114,14 +114,12 @@ func footerBranch(st *store.Store, cfg project.Config, ticket string, rec store.
 //  2. its entry in a chart's tickets.yaml (title:, body:);
 //  3. the ticket's id, as the title, with no description.
 //
-// A fourth rank once read the latest committed <ticket>/tracker/ticket.md
-// (a "# " first line as the title, the rest as the description) whose
-// commit was not publish's own: a v1 store, before every ticket's title and
-// description lived in ticket.yaml. `jig store migrate` carries that step
-// forward one last time, on the v1 store it reads before deleting
-// tracker/ticket.md, and this function no longer
-// needs it - a schema-2 store, the only kind any command but `jig store
-// migrate` ever opens, has already had it rewritten into ticket.yaml.
+// A v1 store held the title and description in the latest committed
+// <ticket>/tracker/ticket.md (a "# " first line as the title, the rest as the
+// description) whose commit was not publish's own. This function does not read
+// it: `jig store migrate` moves that into ticket.yaml on the v1 store before
+// deleting tracker/ticket.md, and a schema-2 store, the only kind any command
+// but `jig store migrate` ever opens, has the title and description in ticket.yaml.
 func ResolveTicketTitleBody(st *store.Store, ticket string) (title, body string, err error) {
 	rec, err := st.ReadTicket(ticket)
 	if err != nil {

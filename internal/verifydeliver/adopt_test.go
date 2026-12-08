@@ -474,8 +474,8 @@ func TestGateRefusesAnAdoptionThatCannotStand(t *testing.T) {
 // sha itself - is a result line and no more. It put nothing on the branch, so
 // it is not a commit jig built (journal.BuiltCommits), and every arm of the
 // round's choice of copy, with a build lease here or without, sees the same
-// journal and reviews the same thing. The gate used to refuse the machine
-// without a lease over it forever, and ignore it on the machine with one.
+// journal and reviews the same thing. The gate must not refuse the machine
+// without a lease over it forever, nor ignore it on the machine with one.
 // Adoption is stricter, and says so (TestGateRefusesAnAdoptionThatCannotStand):
 // a ticket with such a claim and no verified line cannot be told from one built
 // by a jig that never journaled them, so it is not adopted. The two arms are

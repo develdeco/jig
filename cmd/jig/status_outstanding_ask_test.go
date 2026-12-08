@@ -168,8 +168,8 @@ func TestRenderStatusSurvivesAnUnreadableFindingsFile(t *testing.T) {
 }
 
 // TestRenderStatusSurvivesAnUnreadableReportFile is the other per-round
-// file status reads. A corrupt report.yaml used to fail the whole command
-// through the next-step hint, the same way a corrupt findings.yaml did.
+// file status reads. A corrupt report.yaml must not fail the whole command
+// through the next-step hint, as a corrupt findings.yaml must not.
 // The verdict it could not read is treated as "not clean", so the hint
 // points at the frontier rather than at publish: the safe direction when
 // jig cannot tell.

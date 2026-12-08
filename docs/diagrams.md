@@ -1,14 +1,14 @@
 # Diagrams
 
-Five pictures of jig, for people who want the shape before the prose.
+Five pictures of jig, for people who want the shape before the prose; the
+first is in the README.
 [CONTEXT.md](../CONTEXT.md) and [ARCHITECTURE.md](../ARCHITECTURE.md) stay
 the authority: when a diagram and the prose disagree, the prose is right and
-the diagram is stale. Each diagram was drawn from the code at `cc02c78` and
-checked again at `2691036`.
+the diagram is stale.
 
 Each also has an [interactive version](https://develdeco.github.io/jig/)
-where every element links to the code it was drawn from. The Mermaid here is
-the one kept in step with the code; the interactive pages are redrawn from
+where every element links to the code it was drawn from. The Mermaid here and
+in the README's Architecture section is the one kept in step with the code; the interactive pages are redrawn from
 their sources on the `gh-pages` branch when they drift.
 
 - [System context](#system-context): what jig attaches to and where its state lives
@@ -24,35 +24,7 @@ session; it observes it, witnesses the oracle runs the builder makes with
 `jig verify`, and keeps the facts in the store and the jig home.
 [Interactive version](https://develdeco.github.io/jig/diagrams/system-context.html).
 
-```mermaid
-flowchart TB
-  person(["Person"])
-  harness["Harness session<br/>own model, tools, subagents<br/>jig never starts it"]
-  clone[("Person's clone<br/>branch id-slug")]
-  subgraph jigBox ["jig binary"]
-    doors{{"Doors<br/>hooks, skills, MCP, CLI"}}
-    verbs["jig verbs<br/>claim, validate, gate, publish"]
-    hook["post-commit hook<br/>global, or a block in the clone's"]
-    verify["jig verify<br/>witnessed oracle run"]
-  end
-  store[("Store repo<br/>tickets, charts, journals")]
-  home[("jig home<br/>ledger, logs, evidence")]
-  github(["GitHub<br/>issues, board, PRs"])
-
-  person -->|prompts| harness
-  harness -->|events, calls| doors
-  doors -.->|context, notes| harness
-  doors -->|observe, verbs| verbs
-  verbs -->|checkpoints| store
-  verbs -->|ledger lines| home
-  store -.->|"mirror: issues, board"| github
-  verbs -->|"publish: push head, open PR"| github
-  harness -->|edits, commits| clone
-  clone -->|commit| hook
-  hook -->|"git-commit line only"| home
-  harness -->|"runs jig verify"| verify
-  verify -->|oracle, verified| store
-```
+The diagram is in the [README's Architecture section](../README.md#architecture).
 
 ## Domain model
 

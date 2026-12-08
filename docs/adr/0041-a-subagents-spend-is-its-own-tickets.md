@@ -30,5 +30,5 @@ A chart's run has a cost, and the person who asks for a run wants to see it. A s
 - An older jig build that reads a line with an agent keys it by session alone, so an agent's line could stand in for the session's until it is upgraded.
 - Between a subagent's stop and the session's next stop or end, its tokens are on both tickets. The session's next line takes them out: lines are cumulative per key and the newest is right.
 - Tokens a subagent spends after its last stop are counted at its next stop, or stay in the session's line if it never stops again.
-- A subagent's tokens now count against the budget of the ticket it built, which also fixes a single ticket's budget when a subagent built it.
+- A subagent's tokens count against the budget of the ticket it built, which also fixes a single ticket's budget when a subagent built it.
 - `CONTEXT.md` changes in *Spend*. `ARCHITECTURE.md` changes in the `spend` note source, the chart standing paragraph and the `internal/spend/` row. The `chart` skill says the `spend` line is what the run cost so far.

@@ -1,6 +1,6 @@
 # Every oracle runs through sh, on every OS
 
-jig ran a slice's oracle, a manifest oracle and an env class's up, check and down as `cmd /C <command>` on Windows and `sh -c <command>` elsewhere (`internal/envrun`). The two shells read one command differently. The 2026-11-02 chart run built seven tickets whose oracles all used sh quoting, such as `go test ./internal/x -run 'A|B'`: cmd reads the `|` as a pipe into a command named `B'`, so every one of those oracles failed `jig verify` on Windows while it passed on Linux and macOS. The run verified them only because the session put a stand-in for cmd.exe first on PATH, one that handed such commands to sh. A Windows gate would have failed the slices as written.
+jig ran a slice's oracle, a manifest oracle and an env class's up, check and down as `cmd /C <command>` on Windows and `sh -c <command>` elsewhere (`internal/envrun`). The two shells read one command differently. An oracle with sh quoting, such as `go test ./internal/x -run 'A|B'`, failed `jig verify` on Windows while it passed on Linux and macOS: cmd reads the `|` as a pipe into a command named `B'`.
 
 Who writes and runs oracles decides which reading is the right one. Intake writes them, and builders test with them, from an agent session's own shell, and on Windows that shell is Git Bash (Claude Code needs Git for Windows there). An oracle is sh before jig ever runs it.
 
@@ -26,7 +26,7 @@ Who writes and runs oracles decides which reading is the right one. Intake write
 ## Consequences
 
 - An oracle written with sh quoting verifies the same on Windows as on Linux and macOS (`e2e`'s `TestVerifyRunsAnOracleWrittenForSh`, which CI's Windows leg runs). A repo that wrote cmd syntax into its `.claude/jig.yaml` for Windows (`if exist`, `%VAR%`, `del`) must write sh instead.
-- jig on Windows now needs Git for Windows (or another sh) for oracles and env classes, beside the git it already needs.
+- jig on Windows needs Git for Windows (or another sh) for oracles and env classes, beside the git it already needs.
 - Git's sh on Windows is bash, not in POSIX mode, where Ubuntu's sh is dash: a bash-only construct can pass on Windows and fail on Linux. An oracle written for sh reads the same on both.
 - The shell a headless builder session uses (`internal/session`) is the harness's, and unchanged.
 - `CONTEXT.md`'s Oracle and Env class entries, `ARCHITECTURE.md`'s `internal/envrun/` row, `.github/CONTRIBUTING.md` and the intake skill say so.

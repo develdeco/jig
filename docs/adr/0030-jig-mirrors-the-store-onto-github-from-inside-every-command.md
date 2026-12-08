@@ -7,11 +7,10 @@ Project and its issues: one ticket or chart, one issue; the project's
 Status and Store ID fields; sub-issue and blocked-by links; pull requests.
 It could not run while jig used the store, so the board moved only between
 jig commands, and a store the bridge was never pointed at never reached a
-board at all - a design flaw, by the owner's own call (2026-10-04). An earlier change
-(develdeco/jig#102) made the ground safe to build this on: jig mints
-and claims every ticket id itself (ADR 0028), the tracker package is gone,
-pull requests come from `internal/repohost`, and `project.yaml`'s
-`trackers:` list replaces the single `tracker:` key.
+board at all - a design flaw. This decision rests on jig minting
+and claiming every ticket id itself (ADR 0028), pull requests coming
+from `internal/repohost`, and `project.yaml`'s `trackers:` list (not a
+single `tracker:` key) naming the mirrors.
 
 ## The mirror is jig's own, run from inside every checkpoint
 
@@ -20,15 +19,15 @@ runs a full sync in the same process as every checkpoint (`Store.Push`),
 best-effort - a GitHub failure prints one warning and never fails the
 command, and the next checkpoint retries. `jig trackers sync` runs the same
 sync on demand, for an operator to watch what it would do or confirm it
-settled. One ticket, one pull request cuts the bridge over in one piece,
-since the two could never both write the same issues at once.
+settled. The mirror replaces the bridge outright, since the two could
+never both write the same issues at once.
 
 `internal/mirror` holds what any tracker provider would share (the
 `trackers:` entry, the checkpoint hook, a sync's own scheduling);
 `internal/mirror/github` is the one GitHub client, a thin GraphQL wrapper
 over the mutations and queries the bridge already proved. The client's
 endpoint and token source are both arguments (`internal/mirror/github/client.go`
-- no environment variable redirects either, per `develdeco/jig#84`), so
+- no environment variable redirects either), so
 every test points it at a fake GraphQL server and none ever reaches
 github.com. It paces itself the way GitHub asks a client that creates
 content to - one mutation per second, and four attempts with doubling
@@ -44,15 +43,14 @@ so in that command's own output. A sync whose reporting only reached an
 operator who thought to run `jig trackers sync` afterward would make the
 ownership promise printed in every issue footer unverifiable in practice.
 
-## Until the store's layout moves, the mirror keeps the bridge's shape
+## A bridge's records are adopted as they are
 
-The rest of the store layout comes after this one (area-key ids,
-`tickets/<id>/`, the tracker tree); until then, the mirror keeps its
-records exactly where the bridge kept them - `<ticket>/tracker/github.yaml`,
-`charts/<name>/github.yaml`, in the bridge's own keys - so the bridge's
-records are adopted as they are rather than migrated, and a later ticket's
-layout change carries the mirror along rather than this one reaching ahead
-of it.
+A record the bridge kept (`<ticket>/tracker/github.yaml`,
+`charts/<name>/github.yaml`) is read where it is, in the bridge's own
+keys, and the next sync moves it into the tracker tree (ADR 0031)
+unchanged. Where the mirror's records live is the store
+layout's business (the tracker tree of ADR 0031), and a layout change
+carries the mirror along.
 
 A new issue's creation is claimed like a ticket id (`Store.Claim`): a
 commit of the new record alone, pushed at once. Two clones racing to open
@@ -79,7 +77,7 @@ overwritten with the store's value) from a change made in the store
 adopted from the bridge, which kept no `synced:` of its own, gets the
 benefit of the doubt on its first sync: whatever GitHub already shows
 becomes the baseline, with no retroactive drift report - the critical path
-the cutover itself depends on ("a store whose records match GitHub syncs
+of taking over a bridge's records ("a store whose records match GitHub syncs
 with no mutation"). A recorded issue found gone from GitHub (deleted, or
 its repo gone) is simply opened again, rather than failing the sync.
 
@@ -93,7 +91,7 @@ its repo gone) is simply opened again, rather than failing the sync.
   command, and at one mutation per second a first sync of a sizeable store
   needs more than 2 minutes to finish - so a bounded sync that runs out of
   time names how many tickets or charts still have no issue and points at
-  `jig trackers sync` instead; the cutover and a store migration each run one
+  `jig trackers sync` instead; a store migration runs one
   full `jig trackers sync` rather than waiting out the backlog.
 - A project's board and issues can now be trusted to reflect the store
   exactly, as of the last sync: any edit made directly on a jig-owned field
@@ -101,16 +99,14 @@ its repo gone) is simply opened again, rather than failing the sync.
   next checkpoint). Board edits are not a way to redirect jig's state - the
   store remains the only source of truth, by construction, not by
   convention.
-- This supersedes the bridge program as this project's GitHub mirror, in
-  one cutover: the bridge's own `tracker/github.yaml` is deleted once
-  `trackers:` names the same repo and project, and the first real sync
-  afterward reports zero changes and no drift when the two agree, which is
-  how the operator confirms the handoff.
+- This supersedes the bridge program as a project's GitHub mirror: the
+  bridge's own `tracker/github.yaml` is deleted once `trackers:` names
+  the same repo and project.
 
 Details the design leaves to the code:
 
-- A record is `<ticket>/tracker/github.yaml` or `charts/<name>/github.yaml`
-  with `repo`, `issue` and `node_id`, and a `synced:` block (`title`,
+- A record (in the store's tracker tree, ADR 0031) holds `repo`, `issue`
+  and `node_id`, and a `synced:` block (`title`,
   `body_sha256`, `state`, `status`, `store_id`, and the node ids of the links
   last written) that says what the mirror last wrote.
 - The renderer unwraps hard-wrapped paragraphs and list items, leaves fenced
@@ -129,8 +125,7 @@ Details the design leaves to the code:
 
 ## Amendment: a checkpoint lands what its sync wrote
 
-Recording the README demo against a store with an origin and a mirror found
-the gap in "goes in with the next checkpoint's commit": `jig publish --pr` is
+"Goes in with the next checkpoint's commit" has a gap: `jig publish --pr` is
 a ticket's last checkpoint, so no next one comes. The pull request's record
 (its `prs:` entry, `synced.status`, `body_sha256`) stayed uncommitted until a
 later `jig trackers sync` ran `Store.Sync`, which commits leftovers but never
@@ -182,4 +177,4 @@ end. Nothing is lost by waiting: the line is cumulative, there is nothing to
 reconcile, and the next checkpoint's commit sweeps it up. A session that ends
 and leaves its clone idle leaves its last spend line local until a checkpoint
 or `jig trackers sync` runs there. A detached flush at session end, as
-verification runs detached workers, would remove that wait; it is not built.
+verification runs detached workers, would remove that wait; jig does not do one.

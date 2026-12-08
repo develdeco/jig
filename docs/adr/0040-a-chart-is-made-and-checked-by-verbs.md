@@ -23,7 +23,7 @@
 ## Rejected alternatives
 
 - **A `jig graduate --check`.** It would tie the check of a chart to the verb that mints, and `jig validate` is already where a person asks whether what they wrote is right. A chart's check is the same verb as a ticket's, told apart by the word.
-- **A `jig chart` family that renames `graduate`** (`jig chart graduate`, `jig chart validate`, and more subcommands). The owner dropped it: the verbs people already use keep their names, and `jig chart new` is the one that was missing.
+- **A `jig chart` family that renames `graduate`** (`jig chart graduate`, `jig chart validate`, and more subcommands). The verbs people already use keep their names, and `jig chart new` is the one that was missing.
 - **A skeleton with placeholder prose.** `jig recall` and the mirror read a paragraph under a heading as an item or as the issue's body, so a line saying "describe the destination here" would be shown as content. The sections are empty.
 - **jig writing the map again on later commands.** jig would then own text people and sessions edit, with the conflicts that brings. It writes the skeleton once.
 - **A mixed-case chart name.** It would be two folders on a case-sensitive volume and one on another.
@@ -34,4 +34,4 @@
 - `jig next <chart>` and `jig status <chart>` no longer fail on a bad ref of an entry with no ticket: they exit 0 with the row's problem. A script that read that failure reads the problem now.
 - `Store.RunCheckpointHook` is called by one more verb after its own `Claim`: `jig chart new`. The one chain that cannot run end to end is the mirror's: the real binary would reach api.github.com, so `TestChartNewRunsItsOwnCheckpointSync` runs it in process with the stub client.
 - `CONTEXT.md` changes in *Chart*, *Intake* and *Chart standing*. `ARCHITECTURE.md` changes in the store tree comment on `map.md`, the paragraph on what `jig graduate` checks, the list of verbs that call `Store.RunCheckpointHook`, the paragraph on `phase.DeriveChart` and `chart_facts.go`, the paragraph on `jig validate`, and the `internal/store/` row. The `intake` skill's chart paragraph is replaced, not added to, to stay under the 6000 bytes and 100 lines the lint allows.
-- A chart folder made by hand before this still works: a chart is a folder with a `tickets.yaml`, and `jig validate <chart>` checks it.
+- A chart folder made by hand still works: a chart is a folder with a `tickets.yaml`, and `jig validate <chart>` checks it.

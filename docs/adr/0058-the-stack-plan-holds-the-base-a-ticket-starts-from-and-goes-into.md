@@ -18,4 +18,4 @@ A ticket's pull request went into the target, or into an unmerged stacked parent
 
 ## Consequences
 
-A ticket of a legacy chart, of no chart, or of two charts has no container, and every read is what it was. Publishing an issue or a multi-task, running the full suite before the issue's pull request, and naming a container that moved past a task are later entries; this one only says where each ticket starts and goes.
+A ticket of a legacy chart, of no chart, or of two charts has no container, and every read is what it was.

@@ -12,7 +12,7 @@
 
 **What a slice naming an undeclared `test` shows.** In a repo that declares no `test` oracle the slice's `oracle: test` is the literal command `test`. The shell's `test` builtin with no argument exits 1 at once, so `jig verify` ends in a fail, no suite runs, and the header printed before the run names `test` as the command that ran. That is the intended failure: the slice names a command the repo never declared, and the person or agent writes the real one. No refusal is added: jig records what ran and does not judge a command it cannot prove wrong.
 
-**The `light:` key goes with it.** Nothing has acted on `light:` since `jig verify` stopped substituting a lighter run. Its type and validation were all that was left, so they are removed, and jig's own declaration, which held only a `test:` oracle and a `light:` rule that nothing read, is deleted. A `light:` or `heavy:` key in a declaration is ignored like any key the reader does not know, so older files still load and their oracles resolve. The journal fields that describe a light pass in journals written before (`ran`, `reused_from`) stay readable.
+**The `light:` key goes with it.** Nothing acts on `light:`, since `jig verify` does not substitute a lighter run, so its type and validation are removed. A `light:` or `heavy:` key in a declaration is ignored like any key the reader does not know, so older files still load and their oracles resolve. The journal fields that describe a light pass in journals written before (`ran`, `reused_from`) stay readable.
 
 ## Consequences
 

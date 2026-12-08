@@ -14,4 +14,4 @@
 
 ## Consequences
 
-jig's own repo declares no `suite`: whether its issues run CI's suite locally is the owner's call. A merge of the target into the issue's branch moves the tip, so the suite is due again. A multi-task has no suite.
+A merge of the target into the issue's branch moves the tip, so the suite is due again. A multi-task has no suite.

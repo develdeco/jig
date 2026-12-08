@@ -1,5 +1,7 @@
 # The reviewer reads; the gate's oracles test
 
+**Amended:** the review eval named below (`internal/revieweval`) is removed; see [ADR 0009](0009-review-eval-structural-gold.md)'s status.
+
 **Amended by [ADR 0053](0053-a-gate-round-and-publish-run-no-test.md):** the reviewer reads the slices' witnessed passes, not tests the gate ran itself.
 
 **Amended by [ADR 0067](0067-a-gate-round-reads-the-whole-change-and-runs-a-test-only-to-prove-a-finding.md):** the reviewer runs the narrowest test to prove one finding it is about to file.

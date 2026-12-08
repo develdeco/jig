@@ -23,7 +23,7 @@ _Avoid_: database, state dir
 **Ticket**:
 jig's record of one unit of work, in the store, under an id jig mints: a
 key plus a number. May carry aliases, its earlier ids, kept forever; an id or
-alias resolves to the ticket's current id wherever jig takes one. Has a kind, recorded in its `ticket.yaml` as `kind:`: an **Issue**, a **Task** or a **Multi-task**; no `kind` reads as a task, so every ticket recorded before the field is one.
+alias resolves to the ticket's current id wherever jig takes one. Has a kind, recorded in its `ticket.yaml` as `kind:`: an **Issue**, a **Task** or a **Multi-task**; a ticket with no `kind` reads as a task.
 _Avoid_: issue as a synonym, which is a kind of ticket and the word for a tracker's copy (see **Tracker item**)
 
 **Issue**:
@@ -31,7 +31,7 @@ The kind of ticket that holds a need: its `body` is the need's text. It has no b
 _Avoid_: epic, story
 
 **Task**:
-The kind of ticket that is built: it has a brief, slices and a pull request, as every ticket had before kinds. The default kind: a ticket with no `kind:` is a task. A task may sit under a **Multi-task**, recorded as `parent:` on its `ticket.yaml`.
+The kind of ticket that is built: it has a brief, slices and a pull request. The default kind: a ticket with no `kind:` is a task. A task may sit under a **Multi-task**, recorded as `parent:` on its `ticket.yaml`.
 _Avoid_: story, sub-task
 
 **Multi-task**:
@@ -59,7 +59,7 @@ _Avoid_: branch name (a recorded `branch:` can be any name)
 
 **Mirror**:
 A tracker's copy of the store, written by jig at every checkpoint (its records
-committed and pushed with it). A tracker item is read as intake input, at intake and at the bind of a Bound issue, and nowhere else; the mirror itself is one-way. Today's one mirror projects every ticket and chart onto a GitHub
+committed and pushed with it). A tracker item is read as intake input, at intake and at the bind of a Bound issue, and nowhere else; the mirror itself is one-way. The one mirror projects every ticket and chart onto a GitHub
 issue and a GitHub Project board, from inside the command that made the
 checkpoint, best-effort: a GitHub failure warns rather than failing the
 command. An edit made on the tracker side of a jig-owned field is drift,
@@ -168,7 +168,7 @@ A read-only session rooted in a repo, drafting brief sections for the parent int
 _Avoid_: research agent, explorer
 
 **Harness**:
-The program a person builds in - Claude Code today; Codex, Gemini CLI, Cursor, GitHub Copilot and OpenCode by the same floor. jig attaches to it through hooks, skills, MCP and the CLI, and never starts it, picks its model or grants its tools.
+The program a person builds in - Claude Code, and Codex, Gemini CLI, Cursor, GitHub Copilot and OpenCode by the same floor. jig attaches to it through hooks, skills, MCP and the CLI, and never starts it, picks its model or grants its tools.
 _Avoid_: agent runtime, backend
 
 **Session**:
@@ -184,7 +184,7 @@ A session taking a slice to build it (`jig claim`): a journal line plus the slic
 _Avoid_: assign, lock
 
 **Verification**:
-One run of a slice's oracle in the builder's own worktree, in the foreground (`jig verify`, which the builder runs itself: jig starts none on a commit and only witnesses the run). It is recorded as an `oracle` line holding every input and fact needed to run it again by hand, then, when the run *covers* HEAD (the tree clean before and after, HEAD unmoved, the command the slice's own oracle, HEAD a descendant of the ticket's start sha), `recorded` and `verified` lines and the slice's state; any other run is recorded with its `uncovered` reason and changes nothing, and a run that could not reach its command is a `verify-error` line. A second run runs again. Green is what a covering verification proved, never what a session claimed. Its `oracle` line (and the `final-oracle` line of a `jig verify --final` run) also carries what the run's whole process tree used: `cpu_ms` (CPU time in whole milliseconds), `peak_bytes` (the most memory held at once) and `peak_basis` (`job`, exact committed memory of a Windows job, or `sampled`, a once-a-second lower bound on Linux and macOS); each is omitted when it could not be measured, and a missing figure never changes the verdict. Every reader says one of two things of a commit and slice: the result a `jig verify` run recorded for it (a pass, a failure, or a verification that could not run) or that it has none (`no recorded result`); nothing is ever "pending" or "running". A slice shows its *last run*, its latest `oracle` line whether it covered a commit or not, and whether that run covers the slice's last commit on the branch. A `verify-pending` or `verify-spawned` line is an old worker's history that a reader skips and never reads as work in flight.
+One run of a slice's oracle in the builder's own worktree, in the foreground (`jig verify`, which the builder runs itself: jig starts none on a commit and only witnesses the run). It is recorded as an `oracle` line holding every input and fact needed to run it again by hand, then, when the run *covers* HEAD (the tree clean before and after, HEAD unmoved, the command the slice's own oracle, HEAD a descendant of the ticket's start sha), `recorded` and `verified` lines and the slice's state; any other run is recorded with its `uncovered` reason and changes nothing, and a run that could not reach its command is a `verify-error` line. A second run runs again. Green is what a covering verification proved, never what a session claimed. Its `oracle` line (and the `final-oracle` line of a `jig verify --final` run) also carries what the run's whole process tree used: `cpu_ms` (CPU time in whole milliseconds), `peak_bytes` (the most memory held at once) and `peak_basis` (`job`, exact committed memory of a Windows job, or `sampled`, a once-a-second lower bound on Linux and macOS); each is omitted when it could not be measured, and a missing figure never changes the verdict. Every reader says one of two things of a commit and slice: the result a `jig verify` run recorded for it (a pass, a failure, or a verification that could not run) or that it has none (`no recorded result`); nothing is ever "pending" or "running". A slice shows its *last run*, its latest `oracle` line whether it covered a commit or not, and whether that run covers the slice's last commit on the branch. A `verify-pending` journal line or `verify-spawned` ledger line is never read as work in flight: no run is pending.
 _Avoid_: CI run, test run
 
 **Journal**:
@@ -232,7 +232,7 @@ The writer that drives a ticket: its latest `driver` line in the claims log that
 _Avoid_: owner, assignee
 
 **Writer branch**:
-In writers mode, the branch `writers/<name>` a store clone works on and pushes alone. The others' writer branches and the legacy main are merged read-only with a union driver for NDJSON files, a rewritten one is refused and reported, never repaired, and no writer pushes main.
+In writers mode, the branch `writers/<name>` a store clone works on and pushes alone. The others' writer branches and `main` are merged read-only with a union driver for NDJSON files, a rewritten one is refused and reported, never repaired, and no writer pushes main.
 _Avoid_: feature branch, fork
 
 **Claims branch**:
@@ -248,7 +248,7 @@ Evidence that a check passed, stored in the ticket's `evidence/`.
 _Avoid_: screenshot, proof
 
 **Demo**:
-What a pull request shows of the change working: its `## Demo` section, a screenshot, a GIF, a video or a terminal capture per recording, composed into flows. It is a by-product of verification, not a session of its own: the build's end-to-end scenarios write recordings, and `jig publish` renders the section from the ones a **pick** names. A pull request whose build recorded nothing, or whose pick is refused, has no demo section. ADR 0014's gate demo session, which dispatched a model after a clean reviewer round to make the media, is retired (ADR 0029).
+What a pull request shows of the change working: its `## Demo` section, a screenshot, a GIF, a video or a terminal capture per recording, composed into flows. It is a by-product of verification, not a session of its own: the build's end-to-end scenarios write recordings, and `jig publish` renders the section from the ones a **pick** names. A pull request whose build recorded nothing, or whose pick is refused, has no demo section.
 _Avoid_: receipt (evidence that a check passed), screencast
 
 **Recording**:
@@ -292,7 +292,7 @@ Out-of-band verification of a ticket's branch, read in the repo's mapped clone: 
 _Avoid_: code review, QA pass
 
 **Recorded round**:
-A gate round that is opened by `jig gate` and closed by a reviewer's `jig review done`, not launched by jig. Its request, the reviewer's drafts and its result live in the store's `work/` until it is closed and folded into `gate/round-N/`; a branch that moved before `done` is `REVIEW_STALE_HEAD`. Its *independent* says whether the reviewer built part of the change, judged from the sessions on the ticket's claim, verification and ledger lines: `false` where the records show it, `unknown` where jig cannot tell (no reviewer named, or a builder's session with no hook record of its agents). It is a fact of the round, which the pull request's review notes show, never a reason the round is not clean (a round an older jig recorded `not-independent` still is not). For a session given by `--session` or the environment, the agent in it comes from the ledger: the one that ran `jig review context` for the round.
+A gate round that is opened by `jig gate` and closed by a reviewer's `jig review done`, not launched by jig. Its request, the reviewer's drafts and its result live in the store's `work/` until it is closed and folded into `gate/round-N/`; a branch that moved before `done` is `REVIEW_STALE_HEAD`. Its *independent* says whether the reviewer built part of the change, judged from the sessions on the ticket's claim, verification and ledger lines: `false` where the records show it, `unknown` where jig cannot tell (no reviewer named, or a builder's session with no hook record of its agents). It is a fact of the round, which the pull request's review notes show, never a reason the round is not clean (a round recorded with the verdict `not-independent` is read as not clean). For a session given by `--session` or the environment, the agent in it comes from the ledger: the one that ran `jig review context` for the round.
 _Avoid_: review job, launched review
 
 **Store reference**:
@@ -320,7 +320,7 @@ In a project of several repos, how a gate round names a file: `<repo>/<path>`, t
 _Avoid_: bare path (in a project of several repos)
 
 **Triage**:
-The human seam for a gate round's `ask` findings, and for a note a person takes up: `jig triage <ticket> <finding> keep|dismiss` records a decision, as `person` at a terminal and `agent` otherwise, and the next `jig gate` queues a keep's fix slice before it opens a round (and opens none that time), while a dismiss is applied by the round that closes next. A decision is *pending* from its `triage` line until a gate queues the keep or a round closes, and *spent* after; `jig status` and `jig review context` show a pending decision on its ask beforehand, and the ask stays open until the round applies it. A kept note is applied the way a kept ask is, as a fix slice of the next round queued by `jig gate`, counted in the fix budget; a dismissed one reads dismissed by a person or an agent, whichever journaled the decision, and no default or `--yes` decides a note. An ask nobody decided stays undecided - it is never defaulted - unless the round was opened with `--yes`, which keeps every fix and every ask with a full build target (a workspace and an oracle). A keep on a finding the closing round no longer reports, at a head other than the one the last earlier round holding it reviewed, and whose file the round's reviewer read, reads fixed and queues no fix slice (the work was built in between); at the same head, or when the round reports it again, the keep applies. A round lists the keeps it spent as fixed (`kept_fixed`), with who kept each. Every decision is recorded and becomes eval gold.
+The human seam for a gate round's `ask` findings, and for a note a person takes up: `jig triage <ticket> <finding> keep|dismiss` records a decision, as `person` at a terminal and `agent` otherwise, and the next `jig gate` queues a keep's fix slice before it opens a round (and opens none that time), while a dismiss is applied by the round that closes next. A decision is *pending* from its `triage` line until a gate queues the keep or a round closes, and *spent* after; `jig status` and `jig review context` show a pending decision on its ask beforehand, and the ask stays open until the round applies it. A kept note is applied the way a kept ask is, as a fix slice of the next round queued by `jig gate`, counted in the fix budget; a dismissed one reads dismissed by a person or an agent, whichever journaled the decision, and no default or `--yes` decides a note. An ask nobody decided stays undecided - it is never defaulted - unless the round was opened with `--yes`, which keeps every fix and every ask with a full build target (a workspace and an oracle). A keep on a finding the closing round no longer reports, at a head other than the one the last earlier round holding it reviewed, and whose file the round's reviewer read, reads fixed and queues no fix slice (the work was built in between); at the same head, or when the round reports it again, the keep applies. A round lists the keeps it spent as fixed (`kept_fixed`), with who kept each. Every decision is recorded.
 _Avoid_: review comment triage, auto-dismiss
 
 **Finding outcome**:
@@ -332,7 +332,7 @@ The same failure signature recurring twice: two `oracle` failures of one slice w
 _Avoid_: retry loop, flaky failure
 
 **Chart**:
-One **Issue**'s plan, and the wayfinder layer for work spanning tickets: a chart names its issue with `issue: <ID>` at the top of `tickets.yaml` (an issue has one chart and a chart one issue), and an entry may set `kind:` (`task`, the default, or `multi-task`) and `under:` (`#k` or a multi-task entry's ticket id). A chart with no `issue:` is a legacy chart: it validates and graduates as it always did and its tickets read as tasks with no parent. `charts/<name>/` holds `map.md` (for people and sessions; jig reads its sections, the fog for `jig recall` and all of them for `jig next <chart>`) and `tickets.yaml` (the handover jig reads and writes). `jig chart new <name> --title <t>` makes it and commits it, and `jig validate <name>` checks its entries and lists every problem, minting nothing. jig writes only the skeleton, once, when the chart is made (the title and five empty sections, and an empty `tickets:` list), and reads the map after. The map decides what to build; it never builds anything itself. `jig graduate <name>` creates the chart's tickets and writes their ids back into `tickets.yaml`; an intake that reaches a chart verdict makes the chart and mints none of them. A chart's standing is derived and a chart run takes its tickets to a pull request (see **Chart standing**, **Chart run**; [ADR 0040](docs/adr/0040-a-chart-is-made-and-checked-by-verbs.md)).
+One **Issue**'s plan, and the wayfinder layer for work spanning tickets: a chart names its issue with `issue: <ID>` at the top of `tickets.yaml` (an issue has one chart and a chart one issue), and an entry may set `kind:` (`task`, the default, or `multi-task`) and `under:` (`#k` or a multi-task entry's ticket id). A chart with no `issue:` is a legacy chart: it validates and graduates, and its tickets read as tasks with no parent. `charts/<name>/` holds `map.md` (for people and sessions; jig reads its sections, the fog for `jig recall` and all of them for `jig next <chart>`) and `tickets.yaml` (the handover jig reads and writes). `jig chart new <name> --title <t>` makes it and commits it, and `jig validate <name>` checks its entries and lists every problem, minting nothing. jig writes only the skeleton, once, when the chart is made (the title and five empty sections, and an empty `tickets:` list), and reads the map after. The map decides what to build; it never builds anything itself. `jig graduate <name>` creates the chart's tickets and writes their ids back into `tickets.yaml`; an intake that reaches a chart verdict makes the chart and mints none of them. A chart's standing is derived and a chart run takes its tickets to a pull request (see **Chart standing**, **Chart run**; [ADR 0040](docs/adr/0040-a-chart-is-made-and-checked-by-verbs.md)).
 _Avoid_: roadmap, epic
 
 **Dependency**:
@@ -348,7 +348,7 @@ Whether a ticket's work has merged, for each repo it builds in. A `merged` block
 _Avoid_: merge status
 
 **Container**:
-The ticket whose branch another ticket's pull request goes into: a task's is its `parent` (a multi-task), else the issue of the chart with an issue that lists it; a multi-task's is its chart's issue; an issue has none (its pull request goes to the target). A ticket of a legacy chart or of no chart has none, and reads as it always did; a **Shared task** has one for each issue. `store.Store.ContainersOf` is the one place the rule lives, and `ContainerOf` is its one element, none for a shared task. The container's branch is its own ordinary branch name, in every repo ([ADR 0058](docs/adr/0058-the-stack-plan-holds-the-base-a-ticket-starts-from-and-goes-into.md)). A multi-task and an issue publish their own pull request once their children have landed (`jig next` says `waiting` with a row per child not landed, then `ready` with the prompt `Publish <T>`; `jig publish <T> --yes` opens it, one per repo its tasks build in), with no gate round, slice, review or demo: every line was reviewed in its task. A precondition registered in `land.Preconditions` holds the publish of an issue as unmet children do.
+The ticket whose branch another ticket's pull request goes into: a task's is its `parent` (a multi-task), else the issue of the chart with an issue that lists it; a multi-task's is its chart's issue; an issue has none (its pull request goes to the target). A ticket of a chart with no issue or of no chart has none; a **Shared task** has one for each issue. `store.Store.ContainersOf` is the one place the rule lives, and `ContainerOf` is its one element, none for a shared task. The container's branch is its own ordinary branch name, in every repo ([ADR 0058](docs/adr/0058-the-stack-plan-holds-the-base-a-ticket-starts-from-and-goes-into.md)). A multi-task and an issue publish their own pull request once their children have landed (`jig next` says `waiting` with a row per child not landed, then `ready` with the prompt `Publish <T>`; `jig publish <T> --yes` opens it, one per repo its tasks build in), with no gate round, slice, review or demo: every line was reviewed in its task. A precondition registered in `land.Preconditions` holds the publish of an issue as unmet children do.
 _Avoid_: base branch, epic branch
 
 **Shared task**:
@@ -364,7 +364,7 @@ The standing of a published stacked ticket whose stack plan asks for a restack o
 _Avoid_: stale, out of date
 
 **Built again**:
-The standing of a published ticket that has work its publish does not carry: it is open and has not landed, and a slice is not green, or a claim, a verified line at a commit other than the published head, or a fix slice came after its last publish-done. It is read as a ticket that has not published, so it is at the build, then the review, then the publish, and at the land once that publish is done; `jig next <T>` says Build, and the fleet frontier lists the queued slice. A landed or closed ticket is not built again, nor is one whose pull request the host reports merged: work after a merge is a new need. `jig land` of such a ticket names its merge with a note that it lands the pull request without that work, and never refuses. Apart from a **Closed** ticket taken back with `jig reopen`, which this is not ([ADR 0038](docs/adr/0038-a-published-stacked-ticket-can-be-behind.md)).
+The standing of a published ticket that has work its publish does not carry: it is open and has not landed, and a slice is not green, or a claim, a verified line at a commit other than the published head, or a fix slice came after its last publish-done. It is read as a ticket that has not published, so it is at the build, then the review, then the publish, and at the land once that publish is done; `jig next <T>` says Build, and the frontier lists the queued slice. A landed or closed ticket is not built again, nor is one whose pull request the host reports merged: work after a merge is a new need. `jig land` of such a ticket names its merge with a note that it lands the pull request without that work, and never refuses. Apart from a **Closed** ticket taken back with `jig reopen`, which this is not ([ADR 0038](docs/adr/0038-a-published-stacked-ticket-can-be-behind.md)).
 _Avoid_: reopened
 
 **Land**:

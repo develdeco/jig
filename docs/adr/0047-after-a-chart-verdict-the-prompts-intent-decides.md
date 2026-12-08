@@ -2,7 +2,7 @@
 
 [ADR 0037](0037-a-chart-is-run-from-the-main-session.md) ended a start-to-finish run at a chart verdict and, attended, had the session ask whether to take the chart's tickets on; with "go with your recommendations", or unattended, it only reported. [ADR 0035](0035-start-to-finish-and-recommendations-are-separate.md) keeps the person's moments theirs and makes the session's reading of the prompt the rule, never a list of phrases.
 
-The owner clarified (2026-11-05) that the question was asked too often and too uniformly. A prompt that asks for no phase past the brief does not want a launch, so asking is noise. A prompt that fully hands the work over, with the recommendations and the whole session to the end, is stopped by the question and by the "allow what the builds run" question, since nobody is there to answer them.
+The question was asked too often and too uniformly. A prompt that asks for no phase past the brief does not want a launch, so asking is noise. A prompt that fully hands the work over, with the recommendations and the whole session to the end, is stopped by the question and by the "allow what the builds run" question, since nobody is there to answer them.
 
 ## Decision
 
@@ -31,13 +31,13 @@ The owner clarified (2026-11-05) that the question was asked too often and too u
 
 ## A prompt that names some of a chart's tickets
 
-A prompt that names several tickets of one chart ("Take A and B to PR", "Continue A and B") is a chart run over those tickets only. Before this, the chart run took the whole chart, so naming two tickets built them all.
+A prompt that names several tickets of one chart ("Take A and B to PR", "Continue A and B") is a chart run over those tickets only. Without a way to name tickets, the chart run takes the whole chart, so naming two tickets would build them all.
 
 ### Decision
 
 - **One derivation, filtered at its input.** `phase.ChartFacts` has `Named`, the ids the person named; empty means the whole chart. `phase.DeriveChart` works over the named entries only, so the rows, waves, briefs, ends, verdict and prompt come from one place, and `jig next` and `jig status` cannot disagree. The workspace overlaps and the worktrees read the run and the rows, so they follow.
 - **`jig next <chart> --tickets A,B`** reads the chart this way: ids or aliases, any order, a repeat counted once. A name that is not a graduated ticket of the chart is refused, every offender named, with the chart's tickets in the help. `jig status <chart>` has no flag: it is the whole chart's standing.
-- **A named ticket behind an unnamed one is an end.** An unmet need on an unnamed ticket that is not done takes `CHART_BLOCKER_NOT_NAMED`: the run does not build that ticket, so the named one is after-merge whatever the edge's kind, and the end names the blocker. When it is all the run waits for first (an end behind a named ticket that waits itself follows from that ticket's own end), it is the verdict's code, with the help "Name A too, or take A first", since no merge frees it. Beside a merge wait the verdict is `CHART_WAITS_MERGE`. A done unnamed blocker keeps today's rules.
+- **A named ticket behind an unnamed one is an end.** An unmet need on an unnamed ticket that is not done takes `CHART_BLOCKER_NOT_NAMED`: the run does not build that ticket, so the named one is after-merge whatever the edge's kind, and the end names the blocker. When it is all the run waits for first (an end behind a named ticket that waits itself follows from that ticket's own end), it is the verdict's code, with the help "Name A too, or take A first", since no merge frees it. Beside a merge wait the verdict is `CHART_WAITS_MERGE`. A need on a done unnamed blocker reads as a need on a ticket outside the chart does.
 - **The prompt names the tickets.** `TakeTicketsPrompt` and `ContinueTicketsPrompt` word it in row order. One named ticket is a ticket run, so it gets the ticket's own prompt. The echo is `named`, in JSON and as a pair of the `next` block.
 - **No record.** Nothing stores the named set: the prompt carries it, and "Continue A and B" is read again with the same `--tickets`.
 - The chart skill reads such a prompt (one clause, the chart found in the `charts` table of `jig next`) and intake's report lists it among the prompts that launch. Its confirmation follows the same intent reading as the whole chart's.

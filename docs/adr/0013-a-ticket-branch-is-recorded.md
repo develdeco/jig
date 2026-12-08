@@ -2,6 +2,8 @@
 
 **Amended by [ADR 0032](0032-jig-attaches-to-the-harness.md):** the default branch is `<id>-<slug>`, not `jig/<id>`: the id is the one the tracker that names branches knows (a mirrored GitHub issue number, else the store id), the slug is fixed at mint, and the default is derived and never recorded, so a ticket is adopted only by a recorded `branch:`. A ticket with no recorded slug and no title takes the slug from the first heading of its brief, and with none of them the branch is the bare id: `jig/<id>` is not produced at all. A branch name binds to its ticket by its leading id, alias or issue number with no claim, and `jig claim` on a branch that names no ticket records it. Adoption is the ordinary shape, and the build-lease cases below collapse to the operator clone's committed branch against origin's.
 
+**Amended by [ADR 0056](0056-a-gate-round-and-publish-work-in-no-lease-of-jigs.md):** jig keeps no lease: `internal/pool`, `pool.Acquire` and the build and gate leases are gone, so the lease cases below are the record of the design as it stood. A gate round and publish read the repo's mapped clone, with origin's refs fetched into it.
+
 A ticket used to have one branch, `jig/<ticket>`, and every command derived
 it from the ticket's id: the build cut it from the target, the gate fetched
 it from the build lease, publish squashed and pushed it. That fits work jig
@@ -80,13 +82,13 @@ once `jig requeue --from-brief-diff` has set its green slices back to queued,
 and reading the `verified` lines and the slices alone would let a ticket
 carried across an upgrade adopt a branch, for good, and drop its own green work
 out of every later round. A claim is not proof, so this fact decides only where
-there is no `verified` line to say better. A ticket of this version whose green
+there is no `verified` line to say better. A ticket with no `verified` line whose green
 claims all failed verification is then refused as well: a loud refusal it
 recovers from by minting a ticket for the branch, where adopting it would be
 silent and permanent. A slice in state `green` is the third, which every jig
 version writes only after the slice's commit verified. The commit list the
 adopted path needs is the `verified` lines' alone, and an adopted ticket has
-them, since only this version adopts.
+them, since only a jig that writes `verified` lines adopts.
 
 ## The start sha follows the branch until jig builds on it
 
@@ -120,8 +122,8 @@ against the target either.
 
 ## A lease is synced with its branch on origin
 
-`pool.Acquire` kept an existing local branch as it was, so a lease of a
-branch that someone else keeps pushing to fell behind and stayed there. The
+Keeping an existing local branch as it was would leave a lease of a
+branch that someone else keeps pushing to behind, for good. The
 rule is general, not a case of adoption: when the branch exists on origin,
 acquiring a lease (build, gate or publish) fetches, with `--prune` so that a
 branch deleted on origin is gone from the lease's view of it too, and compares
@@ -391,7 +393,6 @@ file. The journal still records what the builder reported.
 
 ## Amendment: publish no longer commits retrieval notes
 
-The retrieval notes were a per-ticket file kept in the repository so a later session could skip a search. Publish now commits nothing on the branch: the memorize commit above
-no longer exists, the notes' directory is removed from the repository, and
-origin's branch is exactly the reviewed head. The rest of this ADR (a ticket
+Publish commits nothing on the branch: the memorize commit above
+does not exist, and origin's branch is exactly the reviewed head. The rest of this ADR (a ticket
 branch is recorded, and jig's other commits on an adopted branch) stands.
